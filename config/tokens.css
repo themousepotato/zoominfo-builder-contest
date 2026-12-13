@@ -1,0 +1,30 @@
+/* Design tokens. The only place colours, sizes, weights and font names live. */
+@import url("https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&display=swap");
+
+:root {
+  --font-family: "Raleway", sans-serif;
+  --font-numeric: lining-nums tabular-nums;
+
+  --size-headline: 40px;
+  --size-body: 16px;
+  --size-label: 13px;
+
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --color-text: #111111;
+  --color-secondary: #8A8A85;
+  --color-accent: #0F6E64;
+  --color-background: #FFFFFF;
+
+  --line: 1px solid var(--color-secondary);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+  --panel-width: 380px;
+  --line-height: 1.4;
+}

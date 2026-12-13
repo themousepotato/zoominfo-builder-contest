@@ -1,0 +1,13 @@
+node_modules/
+.wrangler/
+web/dist/
+web/.astro/
+shared/generated/
+.dev.vars
+
+# Demo video: rendered frames, output and the local voice model
+demo/frames/
+demo/*.mp4
+demo/tts-venv/
+demo/*.onnx
+demo/voices-*.bin

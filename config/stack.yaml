@@ -1,0 +1,64 @@
+# How the answer adapts to the buyer's tech stack (ZoomInfo's technologies data).
+# `match` names are compared case-insensitively against the vendor and product names ZoomInfo returns.
+
+# Tools Brightwatch replaces. Running one makes the lead a competitive displacement.
+competitors:
+  - name: Datadog
+    match: [Datadog]
+    importer: The Datadog importer moves dashboards, monitors and alerts across in a day.
+    discount_percent: 20
+    discount_months: 12
+    migration:
+      - Day 1, connect AWS and import Datadog dashboards and monitors
+      - Week 1, run both side by side and compare alerts
+      - Week 2, move paging to Brightwatch and remove the Datadog agents
+  - name: New Relic
+    match: [New Relic]
+    importer: The New Relic importer brings dashboards and alert policies across in a day.
+    discount_percent: 20
+    discount_months: 12
+    migration:
+      - Day 1, import New Relic dashboards and alert policies
+      - Week 1, run both side by side
+      - Week 2, switch paging and remove the New Relic agents
+  - name: Splunk
+    match: [Splunk]
+    importer: Saved Splunk searches convert to Brightwatch log queries automatically.
+    discount_percent: 15
+    discount_months: 12
+    migration:
+      - Week 1, forward logs to Brightwatch alongside Splunk
+      - Week 2, convert saved searches and alerts
+      - Week 4, retire the Splunk forwarders
+  - name: Dynatrace
+    match: [Dynatrace]
+    importer: Dynatrace dashboards and alerting profiles import in a day.
+    discount_percent: 15
+    discount_months: 12
+    migration:
+      - Day 1, import dashboards and alerting profiles
+      - Week 1, run both side by side
+      - Week 3, remove the OneAgent installs
+
+# Tools Brightwatch connects to out of the box.
+integrations:
+  - name: AWS
+    match: [Amazon Web Services, AWS, Amazon EC2, AWS Fargate]
+    note: native AWS integration, set up in minutes
+  - name: Kubernetes
+    match: [Kubernetes]
+    note: Kubernetes monitoring with one Helm chart
+  - name: Google Cloud
+    match: [Google Cloud]
+    note: native Google Cloud integration
+  - name: Azure
+    match: [Microsoft Azure]
+    note: native Azure integration
+  - name: PagerDuty
+    match: [PagerDuty]
+    note: alerts route straight into PagerDuty
+
+# Opportunity labels shown to the vendor.
+opportunity:
+  displacement: "Competitive displacement, currently on {competitors}"
+  greenfield: "No monitoring tool detected"

@@ -1,0 +1,68 @@
+{
+ "height": 1080,
+ "headline": [
+  {
+   "text": "Start a Queuewell trial",
+   "rect": {
+    "x": 40,
+    "y": 66.1875,
+    "w": 1840,
+    "h": 46
+   }
+  }
+ ],
+ "rows": [
+  {
+   "text": "Starter 1 to 49 employees USD 11 per seat per month 3 seats Shared inbox, Email ticketing, Basic reports",
+   "rect": {
+    "x": 40,
+    "y": 201.265625,
+    "w": 1840,
+    "h": 55.390625
+   }
+  },
+  {
+   "text": "Growth 50 to 499 employees USD 22 per seat per month 10 seats Everything in Starter, Live chat, Knowledge base, SLA rules",
+   "rect": {
+    "x": 40,
+    "y": 256.65625,
+    "w": 1840,
+    "h": 55.390625
+   }
+  },
+  {
+   "text": "Scale 500 to 4999 employees USD 33 per seat per month 50 seats Everything in Growth, Multiple brands, Audit log, Single sign-on",
+   "rect": {
+    "x": 40,
+    "y": 312.046875,
+    "w": 1840,
+    "h": 55.390625
+   }
+  }
+ ],
+ "header": [
+  {
+   "text": "Plan Company size Price Minimum Includes",
+   "rect": {
+    "x": 40,
+    "y": 174.578125,
+    "w": 1840,
+    "h": 26.6875
+   }
+  }
+ ],
+ "panel": [],
+ "blocks": [],
+ "labels": [],
+ "tables": [
+  {
+   "text": "Plan Company size Price Minimum Includes Starter 1 to 49 employees USD 11 per seat per month 3 seats Shared inbox, Email ticketing, Basic reports Growth 50 to 499 employees USD 22 per seat per month 10 seats Everything in Starter, Live chat, Knowledge base, SLA rules Scale 500 to 4999 employees USD 33 per seat per month 50 seats Everything in Growth, Multiple brands, Audit log, Single sign-on",
+   "rect": {
+    "x": 40,
+    "y": 174.578125,
+    "w": 1840,
+    "h": 193.359375
+   }
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+---
+// The next-step page that get_quote links buyers to. Plans and prices come from config.
+import Base from "../layouts/Base.astro";
+import { config } from "../../../shared/config.ts";
+import { fill } from "../../../shared/template.ts";
+
+const { vendor, plans, copy } = config;
+const t = copy.trial;
+---
+
+<Base title={vendor.next_step.label}>
+	<h1 class="headline">{vendor.next_step.label}</h1>
+	<p class="intro">{vendor.description}</p>
+	<table class="plans">
+		<thead>
+			<tr>
+				<th>{t.columns.plan}</th>
+				<th>{t.columns.employees}</th>
+				<th>{t.columns.price}</th>
+				<th>{t.columns.minimum}</th>
+				<th>{t.columns.features}</th>
+			</tr>
+		</thead>
+		<tbody>
+			{
+				plans.plans.map((p) => (
+					<tr>
+						<td class="name">{p.name}</td>
+						<td>{fill(t.employees, { min: p.employees.min, max: p.employees.max })}</td>
+						<td>{fill(t.price, { currency: p.currency, price: p.per_seat_price, period: p.billing_period })}</td>
+						<td>{fill(t.minimum, { n: p.min_seats })}</td>
+						<td class="features">{p.features.join(", ")}</td>
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+	<p class="note">{t.note}</p>
+</Base>
+
+<style>
+	.headline {
+		margin: var(--space-2) 0 var(--space-3);
+		font-size: var(--size-headline);
+		font-weight: var(--weight-bold);
+		line-height: 1.15;
+	}
+	.intro {
+		margin: 0 0 var(--space-4);
+	}
+	.plans {
+		width: 100%;
+		border-collapse: collapse;
+	}
+	th {
+		text-align: left;
+		font-size: var(--size-label);
+		font-weight: var(--weight-semibold);
+		color: var(--color-secondary);
+		padding: 0 var(--space-3) var(--space-2) 0;
+		border-bottom: var(--line);
+	}
+	td {
+		padding: var(--space-3) var(--space-3) var(--space-3) 0;
+		border-bottom: var(--line);
+		vertical-align: top;
+		white-space: nowrap;
+	}
+	.name {
+		font-weight: var(--weight-semibold);
+		color: var(--color-accent);
+	}
+	.features {
+		width: 100%;
+		white-space: normal;
+	}
+	.note {
+		margin: var(--space-4) 0 0;
+		color: var(--color-secondary);
+	}
+</style>

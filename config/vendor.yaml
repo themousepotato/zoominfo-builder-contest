@@ -1,0 +1,12 @@
+# The demo vendor. Everything here is invented.
+name: Brightwatch
+category: Observability platform
+description: >-
+  Metrics, logs, traces and alerting in one place, priced per engineer seat.
+disclaimer: >-
+  Brightwatch is a fictional demo vendor. Its plans, prices, features and offers are invented
+  for this demo and are not an offer.
+# The path is served by the lead feed app; the MCP server joins it to its FEED_URL variable.
+next_step:
+  label: Start a Brightwatch trial
+  path: /trial

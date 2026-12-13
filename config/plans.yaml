@@ -1,0 +1,40 @@
+# Fictional plans, priced per engineer seat.
+# Employee ranges must not overlap. A company size picks exactly one plan.
+plans:
+  - id: starter
+    name: Starter
+    employees: { min: 1, max: 49 }
+    per_seat_price: 15
+    min_seats: 5
+    currency: USD
+    billing_period: month
+    features:
+      - Metrics and dashboards
+      - Logs, 7-day retention
+      - Email alerts
+
+  - id: growth
+    name: Growth
+    employees: { min: 50, max: 499 }
+    per_seat_price: 29
+    min_seats: 15
+    currency: USD
+    billing_period: month
+    features:
+      - Everything in Starter
+      - Distributed tracing and APM
+      - Logs, 30-day retention
+      - On-call alert routing
+
+  - id: scale
+    name: Scale
+    employees: { min: 500, max: 4999 }
+    per_seat_price: 45
+    min_seats: 40
+    currency: USD
+    billing_period: month
+    features:
+      - Everything in Growth
+      - Kubernetes and cloud cost views
+      - Logs, 90-day retention
+      - Single sign-on and audit log

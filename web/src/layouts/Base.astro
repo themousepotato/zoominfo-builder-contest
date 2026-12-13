@@ -1,0 +1,56 @@
+---
+import "../../../config/tokens.css";
+import { config } from "../../../shared/config.ts";
+import { fill } from "../../../shared/template.ts";
+
+interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+const { vendor, copy } = config;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" href="data:," />
+		<title>{title}</title>
+	</head>
+	<body>
+		<main>
+			<p class="top-line">{fill(copy.top_line, { vendor: vendor.name, category: vendor.category })}</p>
+			<slot />
+			<p class="disclaimer">{vendor.disclaimer}</p>
+		</main>
+	</body>
+</html>
+
+<style is:global>
+	html {
+		font-family: var(--font-family);
+		font-variant-numeric: var(--font-numeric);
+		font-size: var(--size-body);
+		font-weight: var(--weight-regular);
+		line-height: var(--line-height);
+		color: var(--color-text);
+		background: var(--color-background);
+	}
+	body {
+		margin: 0;
+	}
+	main {
+		padding: var(--space-5);
+	}
+	.top-line,
+	.disclaimer {
+		margin: 0;
+		font-size: var(--size-label);
+		color: var(--color-secondary);
+	}
+	.disclaimer {
+		margin-top: var(--space-5);
+	}
+</style>

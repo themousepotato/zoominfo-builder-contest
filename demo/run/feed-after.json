@@ -1,0 +1,242 @@
+{
+ "height": 2028,
+ "headline": [
+  {
+   "text": "1 company asked about Queuewell through AI assistants in the last 7 days.",
+   "rect": {
+    "x": 40,
+    "y": 66.1875,
+    "w": 1840,
+    "h": 46
+   }
+  }
+ ],
+ "rows": [
+  {
+   "text": "2:11 AM posthog.com 200-person company needing email ticketing, live chat and… Quote Growth Good claude-code 159 employees A. R., Team Lead, Support",
+   "rect": {
+    "x": 40,
+    "y": 162.875,
+    "w": 1420,
+    "h": 77.78125
+   }
+  }
+ ],
+ "header": [
+  {
+   "text": "Time Company domain Need Tool Plan quoted Fit Assistant Size Buyer",
+   "rect": {
+    "x": 40,
+    "y": 136.1875,
+    "w": 1420,
+    "h": 26.6875
+   }
+  }
+ ],
+ "panel": [
+  {
+   "text": "posthog.com 2 calls What the assistant asked Quote · 2:11 AM 200-person company needing email ticketing, live chat and a knowledge base. Fit check · 2:11 AM 200-person company needing email ticketing, live chat and a knowledge base. What we answered Quote ZoomInfo shows PostHog: Software; San Francisco, California, United States; about 159 employees; about 9 people in customer support. Growth for posthog.com: USD 22 per seat per month, 10 seats, USD 220 per month. Seats match the 9 people ZoomInfo lists in PostHog's customer support team. The plan minimum of 10 seats applies. Next step: Start a Queuewell trial: https://queuewell-feed.navaneeths1998.workers.dev/trial Queuewell is a fictional demo vendor. Its plans, prices and features are invented for this demo and are not an offer. Fit check ZoomInfo shows PostHog: Software; San Francisco, California, United States; about 159 employees; about 9 people in customer support. Queuewell fit for posthog.com: good. Queuewell covers help desk ticketing, live chat and knowledge base. 159 employees is within the 1 to 4999 employees Queuewell serves. Recommended: Growth. Queuewell is a fictional demo vendor. Its plans, prices and features are invented for this demo and are not an offer. Evidence Company domain: posthog.com Stated by the agent Need: 200-person company needing email ticketing, live chat and a knowledge base. Stated by the agent Plan asked for: growth Stated by the agent Assistant: claude-code Reported by the MCP client Fit: Good Fit rules from config Plan: Growth Plan rules from config Company: PostHog ZoomInfo Size: 159 employees ZoomInfo Support team: about 9 people ZoomInfo Industry: Software ZoomInfo Location: San Francisco, California, United States ZoomInfo Likely buyer: A. R., Team Lead, Support ZoomInfo Email on file: yes. Direct phone on file: no. ZoomInfo",
+   "rect": {
+    "x": 1500,
+    "y": 136.1875,
+    "w": 380,
+    "h": 1793.296875
+   }
+  }
+ ],
+ "blocks": [
+  {
+   "text": "Quote · 2:11 AM 200-person company needing email ticketing, live chat and a knowledge base.",
+   "rect": {
+    "x": 1525,
+    "y": 223.953125,
+    "w": 355,
+    "h": 78.96875
+   }
+  },
+  {
+   "text": "Fit check · 2:11 AM 200-person company needing email ticketing, live chat and a knowledge base.",
+   "rect": {
+    "x": 1525,
+    "y": 302.921875,
+    "w": 355,
+    "h": 78.96875
+   }
+  },
+  {
+   "text": "Quote ZoomInfo shows PostHog: Software; San Francisco, California, United States; about 159 employees; about 9 people in customer support. Growth for posthog.com: USD 22 per seat per month, 10 seats, USD 220 per month. Seats match the 9 people ZoomInfo lists in PostHog's customer support team. The plan minimum of 10 seats applies. Next step: Start a Queuewell trial: https://queuewell-feed.navaneeths1998.workers.dev/trial Queuewell is a fictional demo vendor. Its plans, prices and features are invented for this demo and are not an offer.",
+   "rect": {
+    "x": 1525,
+    "y": 429.078125,
+    "w": 355,
+    "h": 370.046875
+   }
+  },
+  {
+   "text": "Fit check ZoomInfo shows PostHog: Software; San Francisco, California, United States; about 159 employees; about 9 people in customer support. Queuewell fit for posthog.com: good. Queuewell covers help desk ticketing, live chat and knowledge base. 159 employees is within the 1 to 4999 employees Queuewell serves. Recommended: Growth. Queuewell is a fictional demo vendor. Its plans, prices and features are invented for this demo and are not an offer.",
+   "rect": {
+    "x": 1525,
+    "y": 799.125,
+    "w": 355,
+    "h": 302.875
+   }
+  },
+  {
+   "text": "Company domain: posthog.com Stated by the agent",
+   "rect": {
+    "x": 1525,
+    "y": 1149.1875,
+    "w": 355,
+    "h": 56.578125
+   }
+  },
+  {
+   "text": "Need: 200-person company needing email ticketing, live chat and a knowledge base. Stated by the agent",
+   "rect": {
+    "x": 1525,
+    "y": 1205.765625,
+    "w": 355,
+    "h": 78.96875
+   }
+  },
+  {
+   "text": "Plan asked for: growth Stated by the agent",
+   "rect": {
+    "x": 1525,
+    "y": 1284.734375,
+    "w": 355,
+    "h": 56.578125
+   }
+  },
+  {
+   "text": "Assistant: claude-code Reported by the MCP client",
+   "rect": {
+    "x": 1525,
+    "y": 1341.3125,
+    "w": 355,
+    "h": 56.578125
+   }
+  },
+  {
+   "text": "Fit: Good Fit rules from config",
+   "rect": {
+    "x": 1525,
+    "y": 1397.890625,
+    "w": 355,
+    "h": 56.578125
+   }
+  },
+  {
+   "text": "Plan: Growth Plan rules from config",
+   "rect": {
+    "x": 1525,
+    "y": 1454.46875,
+    "w": 355,
+    "h": 56.578125
+   }
+  },
+  {
+   "text": "Company: PostHog ZoomInfo",
+   "rect": {
+    "x": 1525,
+    "y": 1511.046875,
+    "w": 355,
+    "h": 56.578125
+   }
+  },
+  {
+   "text": "Size: 159 employees ZoomInfo",
+   "rect": {
+    "x": 1525,
+    "y": 1567.625,
+    "w": 355,
+    "h": 56.578125
+   }
+  },
+  {
+   "text": "Support team: about 9 people ZoomInfo",
+   "rect": {
+    "x": 1525,
+    "y": 1624.203125,
+    "w": 355,
+    "h": 56.578125
+   }
+  },
+  {
+   "text": "Industry: Software ZoomInfo",
+   "rect": {
+    "x": 1525,
+    "y": 1680.78125,
+    "w": 355,
+    "h": 56.578125
+   }
+  },
+  {
+   "text": "Location: San Francisco, California, United States ZoomInfo",
+   "rect": {
+    "x": 1525,
+    "y": 1737.359375,
+    "w": 355,
+    "h": 78.96875
+   }
+  },
+  {
+   "text": "Likely buyer: A. R., Team Lead, Support ZoomInfo",
+   "rect": {
+    "x": 1525,
+    "y": 1816.328125,
+    "w": 355,
+    "h": 56.578125
+   }
+  },
+  {
+   "text": "Email on file: yes. Direct phone on file: no. ZoomInfo",
+   "rect": {
+    "x": 1525,
+    "y": 1872.90625,
+    "w": 355,
+    "h": 56.578125
+   }
+  }
+ ],
+ "labels": [
+  {
+   "text": "What the assistant asked",
+   "rect": {
+    "x": 1525,
+    "y": 200.765625,
+    "w": 355,
+    "h": 23.1875
+   }
+  },
+  {
+   "text": "What we answered",
+   "rect": {
+    "x": 1525,
+    "y": 405.890625,
+    "w": 355,
+    "h": 23.1875
+   }
+  },
+  {
+   "text": "Evidence",
+   "rect": {
+    "x": 1525,
+    "y": 1126,
+    "w": 355,
+    "h": 23.1875
+   }
+  }
+ ],
+ "tables": [
+  {
+   "text": "Time Company domain Need Tool Plan quoted Fit Assistant Size Buyer 2:11 AM posthog.com 200-person company needing email ticketing, live chat and… Quote Growth Good claude-code 159 employees A. R., Team Lead, Support",
+   "rect": {
+    "x": 40,
+    "y": 136.1875,
+    "w": 1420,
+    "h": 104.96875
+   }
+  }
+ ]
+}

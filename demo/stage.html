@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Agent Front Desk demo stage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=block" rel="stylesheet" />
+<script src="marked.umd.js"></script>
+<script src="timeline.js"></script>
+<style>
+	:root {
+		--text: #111111;
+		--secondary: #8a8a85;
+		--accent: #0f6e64;
+		--bg: #ffffff;
+		--desk: #f3f3f1;
+		--line: 1px solid var(--secondary);
+	}
+	html, body {
+		margin: 0;
+		width: 1920px;
+		height: 1080px;
+		overflow: hidden;
+		background: var(--bg);
+		color: var(--text);
+		font-family: "Raleway", sans-serif;
+		font-variant-numeric: lining-nums tabular-nums;
+	}
+	#viewport { position: absolute; inset: 0; overflow: hidden; }
+	#world { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+	.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+	.scene.desk { background: var(--desk); }
+
+	/* Stat cards: a number, a few words of context, the source. */
+	.stats { display: flex; align-items: center; justify-content: center; gap: 110px; height: 1080px; padding: 0 120px; box-sizing: border-box; }
+	.stats .item { text-align: center; flex: 1; max-width: 560px; }
+	.stats .value { font-weight: 700; line-height: 1; letter-spacing: -4px; }
+	.stats.one .value { font-size: 260px; }
+	.stats.many .value { font-size: 170px; }
+	.stats .value.accent { color: var(--accent); }
+	.stats .label { margin-top: 30px; font-size: 40px; line-height: 1.3; font-weight: 600; }
+	.stats.many .label { font-size: 32px; }
+	.stats .was { font-size: 24px; color: var(--secondary); margin-top: 14px; }
+	.source { position: absolute; left: 0; right: 0; bottom: 90px; text-align: center; font-size: 24px; color: var(--secondary); }
+
+	.title { width: 1920px; height: 1080px; display: grid; place-items: center; text-align: center; }
+	.title h1 { font-size: 120px; font-weight: 700; margin: 0; letter-spacing: -2px; }
+	.title h1 span { color: var(--accent); }
+	.title p { font-size: 30px; color: var(--secondary); margin: 28px 0 0; }
+
+	.diagram svg { width: 1920px; height: 1080px; }
+	.diagram text { font-family: "Raleway", sans-serif; }
+
+	/* Windows. */
+	.window { position: absolute; background: #fff; border-radius: 16px; border: 1px solid #d6d6d2; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.12); overflow: hidden; }
+	.bar { height: 56px; display: flex; align-items: center; gap: 22px; padding: 0 22px; border-bottom: 1px solid #e4e4e0; background: #fafaf8; box-sizing: border-box; }
+	.dots { display: flex; gap: 10px; }
+	.dots i { width: 14px; height: 14px; border-radius: 50%; background: #d9d9d5; display: block; }
+	.url { flex: 1; max-width: 900px; margin: 0 auto; height: 34px; border-radius: 17px; background: #efefec; display: flex; align-items: center; padding: 0 20px; font-size: 19px; color: var(--text); white-space: nowrap; overflow: hidden; }
+	.url .scheme { color: var(--secondary); }
+	.tab { font-size: 18px; color: var(--secondary); }
+	.content { position: absolute; left: 0; right: 0; bottom: 0; overflow: hidden; background: #fff; }
+	.page { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+	.page img { position: absolute; left: 0; top: 0; width: 1920px; }
+	.ring { position: absolute; border: 4px solid var(--accent); border-radius: 14px; pointer-events: none; }
+	.loading { position: absolute; left: 0; top: 0; height: 3px; background: var(--accent); }
+
+	/* Terminal (Claude Code). */
+	.term { font-family: "JetBrains Mono", monospace; font-size: 24px; line-height: 1.55; color: #1f1f1f; }
+	.term .scroll { position: absolute; left: 0; right: 0; top: 0; padding: 26px 34px; }
+	.term .dim { color: #8a8a85; }
+	.term .accent { color: #c4613a; }
+	.term .green { color: var(--accent); }
+	.term .prompt { background: #f2f2ef; border-radius: 8px; padding: 10px 16px; margin: 6px 0 18px; white-space: pre-wrap; }
+	.term .input { border: 1px solid #c9c9c4; border-radius: 10px; padding: 12px 16px; margin: 10px 0 0; white-space: pre-wrap; min-height: 34px; }
+	.term .caret { display: inline-block; width: 12px; height: 26px; background: #1f1f1f; vertical-align: -5px; }
+	.term .line { white-space: pre-wrap; margin: 2px 0; }
+	.term .tool { margin: 12px 0 4px; }
+	.term .result { margin: 0 0 8px 28px; color: #8a8a85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+	.term .answer { margin: 16px 0 10px; }
+	.term .answer .md { padding-left: 28px; margin-top: -1.55em; }
+	.term .answer .md p { margin: 0 0 14px; }
+	.term .answer .md ul { margin: 0 0 14px; padding-left: 30px; }
+	.term .answer .md li { margin: 2px 0; }
+	.term .answer .md strong { font-weight: 700; }
+	.term .answer .md a { color: #2a62c9; }
+	.term .answer .md h1, .term .answer .md h2, .term .answer .md h3 { font-size: 24px; margin: 0 0 8px; }
+	[data-h] { border-radius: 8px; }
+	[data-h].on { background: rgba(15, 110, 100, 0.12); box-shadow: 0 0 0 10px rgba(15, 110, 100, 0.12); }
+
+	.cursor { position: absolute; width: 30px; height: 44px; pointer-events: none; z-index: 10; }
+	.click { position: absolute; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; border: 3px solid var(--accent); pointer-events: none; z-index: 9; }
+
+	#fade { position: absolute; inset: 0; background: var(--bg); pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="viewport"><div id="world"></div></div>
+<div id="fade"></div>
+<script>
+const TL = window.TIMELINE;
+const W = 1920, H = 1080;
+const world = document.getElementById("world");
+const fade = document.getElementById("fade");
+
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const progress = (t, start, dur) => ease(clamp((t - start) / dur, 0, 1));
+const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+
+/** Value of a keyframed track [{at, dur, ...fields}] at time t, easing from each key's predecessor. */
+function track(keys, t, fields) {
+	const out = {};
+	if (!keys || !keys.length) return null;
+	let k = 0;
+	for (let j = 0; j < keys.length; j++) if (t >= keys[j].at) k = j;
+	const to = keys[k], from = k > 0 ? keys[k - 1] : to;
+	const p = progress(t, to.at, to.dur ?? 0.8);
+	for (const f of fields) out[f] = (from[f] ?? to[f]) + ((to[f] ?? 0) - (from[f] ?? to[f])) * p;
+	out.key = to;
+	out.index = k;
+	return out;
+}
+
+const CURSOR_SVG = `<svg viewBox="0 0 30 44" width="30" height="44"><path d="M2 2 L2 34 L10 26 L16 40 L22 37 L16 24 L27 24 Z" fill="#111" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
+
+/** A mouse pointer that glides between keyframes and pulses on clicks. Positions are in stage px. */
+function makeCursor(parent) {
+	const el = document.createElement("div");
+	el.className = "cursor";
+	el.innerHTML = CURSOR_SVG;
+	const ring = document.createElement("div");
+	ring.className = "click";
+	parent.append(ring, el);
+	return {
+		update(pos, clickAt, t, visible) {
+			el.style.display = ring.style.display = visible ? "" : "none";
+			if (!visible) return;
+			el.style.left = `${pos.x}px`;
+			el.style.top = `${pos.y}px`;
+			const since = clickAt === null ? 9 : t - clickAt;
+			const p = clamp(since / 0.45, 0, 1);
+			ring.style.left = `${pos.x + 2}px`;
+			ring.style.top = `${pos.y + 2}px`;
+			ring.style.opacity = String(since >= 0 && since < 0.45 ? 1 - p : 0);
+			ring.style.transform = `scale(${0.4 + p})`;
+			el.style.transform = since >= 0 && since < 0.15 ? "scale(0.9)" : "none";
+		},
+	};
+}
+
+function windowChrome(spec, { url, tab }) {
+	const win = document.createElement("div");
+	win.className = "window";
+	Object.assign(win.style, { left: `${spec.x}px`, top: `${spec.y}px`, width: `${spec.w}px`, height: `${spec.h}px` });
+	win.innerHTML = `<div class="bar"><div class="dots"><i></i><i></i><i></i></div>${tab ? `<div class="tab"></div>` : ""}${url !== undefined ? `<div class="url"></div>` : ""}</div><div class="content" style="top:56px"></div>`;
+	if (tab) win.querySelector(".tab").textContent = tab;
+	return win;
+}
+
+const builders = {
+	stats(s) {
+		const el = document.createElement("div");
+		el.innerHTML = `<div class="stats ${s.items.length > 1 ? "many" : "one"}"></div><div class="source"></div>`;
+		el.querySelector(".source").textContent = s.source;
+		const row = el.querySelector(".stats");
+		const items = s.items.map((it) => {
+			const d = document.createElement("div");
+			d.className = "item";
+			d.innerHTML = `<div class="value ${it.accent ? "accent" : ""}"></div><div class="label"></div>${it.was ? `<div class="was"></div>` : ""}`;
+			d.querySelector(".label").textContent = it.label;
+			if (it.was) d.querySelector(".was").textContent = it.was;
+			row.appendChild(d);
+			return { it, d, value: d.querySelector(".value"), m: /^([^0-9]*)([0-9.]+)(.*)$/.exec(it.value) };
+		});
+		return {
+			el,
+			update(t) {
+				for (const { it, d, value, m } of items) {
+					const p = progress(t, it.at, 1.2);
+					d.style.opacity = String(progress(t, it.at, 0.4));
+					d.style.transform = `translateY(${(1 - progress(t, it.at, 0.6)) * 24}px)`;
+					value.textContent = m ? `${m[1]}${Math.round(parseFloat(m[2]) * p)}${m[3]}` : it.value;
+				}
+			},
+		};
+	},
+
+	title(s) {
+		const el = document.createElement("div");
+		el.className = "title";
+		el.innerHTML = `<div><h1></h1><p></p></div>`;
+		el.querySelector("h1").innerHTML = s.title;
+		el.querySelector("p").textContent = s.subtitle || "";
+		const p = el.querySelector("p");
+		return { el, update(t) { p.style.opacity = String(progress(t, 0.6, 0.8)); } };
+	},
+
+	diagram(s) {
+		const el = document.createElement("div");
+		el.className = "diagram";
+		const nodes = s.nodes;
+		const box = (n) => `<g data-node="${n.id}">
+			<rect x="${n.x - n.w / 2}" y="${n.y - 70}" width="${n.w}" height="140" rx="20" fill="#fff" stroke="${n.accent ? "#0f6e64" : "#8a8a85"}" stroke-width="${n.accent ? 3 : 1.5}"/>
+			<text x="${n.x}" y="${n.y + 4}" text-anchor="middle" font-size="34" font-weight="700" fill="${n.accent ? "#0f6e64" : "#111111"}">${n.label}</text>
+			<text x="${n.x}" y="${n.y + 44}" text-anchor="middle" font-size="22" fill="#8a8a85">${n.sub || ""}</text></g>`;
+		const arrow = (a, i) => {
+			const from = nodes.find((n) => n.id === a.from), to = nodes.find((n) => n.id === a.to);
+			let x1, y1, x2, y2;
+			if (Math.abs(from.y - to.y) < 5) {
+				const dir = Math.sign(to.x - from.x);
+				x1 = from.x + dir * from.w / 2; x2 = to.x - dir * to.w / 2; y1 = y2 = from.y;
+			} else {
+				x1 = x2 = from.x; y1 = from.y + 70; y2 = to.y - 70;
+			}
+			return `<g data-arrow="${i}"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#0f6e64" stroke-width="3" /><circle r="9" fill="#0f6e64" cx="${x2}" cy="${y2}"/></g>`;
+		};
+		el.innerHTML = `<svg viewBox="0 0 1920 1080">${s.arrows.map(arrow).join("")}${nodes.map(box).join("")}</svg>`;
+		const nodeEls = [...el.querySelectorAll("[data-node]")];
+		const arrowEls = [...el.querySelectorAll("[data-arrow]")];
+		return {
+			el,
+			update(t) {
+				nodeEls.forEach((g, i) => (g.style.opacity = String(progress(t, nodes[i].at ?? 0, 0.6))));
+				arrowEls.forEach((g, i) => {
+					const p = progress(t, s.arrows[i].at, 0.8);
+					const line = g.querySelector("line");
+					const len = Math.hypot(line.x2.baseVal.value - line.x1.baseVal.value, line.y2.baseVal.value - line.y1.baseVal.value);
+					line.setAttribute("stroke-dasharray", String(len));
+					line.setAttribute("stroke-dashoffset", String(len * (1 - p)));
+					g.querySelector("circle").style.opacity = String(p >= 1 ? 1 : 0);
+				});
+			},
+		};
+	},
+
+	/** Claude Code in a terminal: typed prompt, spinner, MCP tool calls, streamed answer. */
+	terminal(s) {
+		const el = document.createElement("div");
+		el.classList.add("desk");
+		const win = windowChrome(s.window, { tab: s.tab });
+		el.appendChild(win);
+		const content = win.querySelector(".content");
+		content.classList.add("term");
+		content.innerHTML = `<div class="scroll">
+			<div class="line dim">${esc(s.cwd)}</div>
+			<div class="line"><span class="accent">✻</span> Welcome to <b>Claude Code</b></div>
+			<div class="line dim">  MCP: queuewell · connected</div>
+			<div class="line">&nbsp;</div>
+			<div class="sent" style="display:none"><div class="prompt"></div></div>
+			<div class="spin line" style="display:none"></div>
+			<div class="calls"></div>
+			<div class="answer" style="display:none"><div class="line"><span class="accent">●</span></div><div class="md"></div></div>
+			<div class="input"></div>
+		</div>`;
+		const scroll = content.querySelector(".scroll");
+		const sent = content.querySelector(".sent"), promptEl = content.querySelector(".prompt");
+		const spin = content.querySelector(".spin"), calls = content.querySelector(".calls");
+		const answer = content.querySelector(".answer"), md = answer.querySelector(".md");
+		const input = content.querySelector(".input");
+		promptEl.textContent = `> ${s.prompt}`;
+		const toolEls = s.tools.map((tl) => {
+			const d = document.createElement("div");
+			d.innerHTML = `<div class="line tool"><span class="green">●</span> <b>queuewell - ${esc(tl.name)}</b> <span class="dim">(MCP)</span>(${esc(tl.args)})</div><div class="result">⎿  ${esc(tl.result)}</div>`;
+			calls.appendChild(d);
+			return d;
+		});
+		const cursor = makeCursor(win);
+		let rendered = -1;
+		const SPIN = ["✻", "✶", "✳", "✢", "·", "✢", "✳", "✶"];
+		return {
+			el,
+			update(t) {
+				// Typing: one character per scheduled time.
+				const typed = s.typing.filter((x) => x <= t).length;
+				const submitted = t >= s.submitAt;
+				const blink = Math.floor(t * 2) % 2 === 0;
+				input.innerHTML = `${esc("> ")}${submitted ? "" : esc(s.prompt.slice(0, typed))}<span class="caret" style="opacity:${blink || (!submitted && typed > 0 && typed < s.prompt.length) ? 1 : 0}"></span>`;
+				sent.style.display = submitted ? "" : "none";
+				const thinking = submitted && t < s.answerAt;
+				spin.style.display = thinking ? "" : "none";
+				if (thinking) spin.innerHTML = `<span class="accent">${SPIN[Math.floor(t * 8) % SPIN.length]}</span> ${t < s.tools[0].at ? "Thinking" : "Calling Queuewell"}… <span class="dim">(${Math.floor(t - s.submitAt)}s · esc to interrupt)</span>`;
+				toolEls.forEach((d, i) => {
+					d.style.display = t >= s.tools[i].at ? "" : "none";
+					d.querySelector(".result").style.visibility = t >= s.tools[i].doneAt ? "visible" : "hidden";
+				});
+				answer.style.display = t >= s.answerAt ? "" : "none";
+				// Streamed in word chunks, like a real response.
+				const n = t < s.answerAt ? 0 : Math.min(s.answer.length, Math.floor((t - s.answerAt) * s.answerCps));
+				const cut = n >= s.answer.length ? n : Math.max(0, s.answer.lastIndexOf(" ", n));
+				if (cut !== rendered) {
+					rendered = cut;
+					// Close a bold marker that's only half streamed, so raw ** never shows.
+					let partial = s.answer.slice(0, cut);
+					if ((partial.match(/\*\*/g) || []).length % 2) partial += "**";
+					md.innerHTML = marked.parse(partial);
+					for (const h of s.highlights || []) {
+						const norm = (x) => x.replace(/\s+/g, " ").trim();
+						const block = [...md.querySelectorAll("p, li")].find((e) => norm(e.textContent).includes(norm(h.text)));
+						if (block) block.dataset.h = h.id;
+					}
+				}
+				for (const h of s.highlights || []) md.querySelectorAll(`[data-h="${h.id}"]`).forEach((e) => e.classList.toggle("on", t >= h.on));
+				input.style.display = submitted && t < s.answerDoneAt ? "none" : "";
+				// Keep the newest output in view, like a terminal does.
+				const viewH = s.window.h - 56;
+				const overflow = Math.max(0, scroll.scrollHeight - viewH);
+				scroll.style.transform = `translateY(${-overflow}px)`;
+				// Mouse: in window coordinates.
+				const c = track(s.cursor, t, ["x", "y"]);
+				const clicks = (s.cursor || []).filter((k) => k.click && k.at + (k.dur ?? 0.8) <= t);
+				const lastClick = clicks.length ? clicks[clicks.length - 1].at + (clicks[clicks.length - 1].dur ?? 0.8) : null;
+				cursor.update(c ? { x: c.x, y: c.y } : { x: 0, y: 0 }, lastClick, t, !!c && t >= s.cursor[0].at);
+			},
+		};
+	},
+
+	/** A page screenshot in a browser window, with loading, scrolling, a mouse and click rings. */
+	browser(s) {
+		const el = document.createElement("div");
+		el.classList.add("desk");
+		const win = windowChrome(s.window, { url: s.url });
+		el.appendChild(win);
+		const urlEl = win.querySelector(".url");
+		const content = win.querySelector(".content");
+		const k = s.window.w / s.page.width; // page px -> window px
+		const page = document.createElement("div");
+		page.className = "page";
+		Object.assign(page.style, { width: `${s.page.width}px`, height: `${s.page.height}px`, transform: `scale(${k})` });
+		content.appendChild(page);
+		const imgs = s.images.map((im) => {
+			const img = document.createElement("img");
+			img.src = im.src;
+			page.appendChild(img);
+			return img;
+		});
+		const rings = (s.rings || []).map((r) => {
+			const d = document.createElement("div");
+			d.className = "ring";
+			Object.assign(d.style, { left: `${r.x - 12}px`, top: `${r.y - 10}px`, width: `${r.w + 24}px`, height: `${r.h + 20}px` });
+			page.appendChild(d);
+			return d;
+		});
+		const bar = document.createElement("div");
+		bar.className = "loading";
+		content.appendChild(bar);
+		const cursor = makeCursor(win);
+		const state = { scroll: 0 };
+		const api = {
+			el,
+			/** Converts a page rect to stage px at the current scroll. */
+			toStage(r) {
+				return { x: s.window.x + r.x * k, y: s.window.y + 56 + (r.y - state.scroll) * k, w: r.w * k, h: r.h * k };
+			},
+			update(t) {
+				// Address bar: typed in, or already there.
+				const urlText = s.typeUrl ? s.url.slice(0, s.typeUrl.filter((x) => x <= t).length) : s.url;
+				const schemeEnd = urlText.indexOf("://") + 3;
+				urlEl.innerHTML = schemeEnd > 2 ? `<span class="scheme">${esc(urlText.slice(0, schemeEnd))}</span>${esc(urlText.slice(schemeEnd))}` : esc(urlText);
+				// Page load: blank, a progress bar, then the page.
+				const loaded = progress(t, s.loadAt ?? 0, 0.35);
+				page.style.opacity = String(loaded);
+				const lp = clamp((t - (s.loadAt ?? 0) + 0.6) / 0.6, 0, 1);
+				bar.style.width = `${lp * 100}%`;
+				bar.style.opacity = String(lp > 0 && lp < 1 ? 1 : 0);
+				imgs.forEach((img, i) => (img.style.opacity = String(i === 0 ? 1 : progress(t, s.images[i].at, 0.45))));
+				const sc = track(s.scroll, t, ["y"]);
+				state.scroll = sc ? sc.y : 0;
+				page.style.transform = `scale(${k}) translateY(${-state.scroll}px)`;
+				rings.forEach((d, i) => {
+					const r = s.rings[i];
+					d.style.opacity = String(progress(t, r.on, 0.35) * (r.off !== undefined ? 1 - progress(t, r.off, 0.3) : 1));
+				});
+				const c = track(s.cursor, t, ["x", "y"]);
+				const clicks = (s.cursor || []).filter((kf) => kf.click && kf.at + (kf.dur ?? 0.8) <= t);
+				const lastClick = clicks.length ? clicks[clicks.length - 1].at + (clicks[clicks.length - 1].dur ?? 0.8) : null;
+				const pos = c ? { x: c.x * k, y: 56 + (c.y - state.scroll) * k } : { x: 0, y: 0 };
+				cursor.update(pos, lastClick, t, !!c && t >= s.cursor[0].at);
+			},
+		};
+		return api;
+	},
+};
+
+const scenes = TL.scenes.map((s) => {
+	const built = builders[s.type](s);
+	built.el.classList.add("scene");
+	built.el.style.display = "none";
+	world.appendChild(built.el);
+	return { s, ...built };
+});
+
+/** The stage area a focus asks to show. */
+function focusArea(scene, f) {
+	if (!f || f.target === "full") return { x: 0, y: 0, w: W, h: H };
+	let r;
+	if (f.rect) r = scene.toStage ? scene.toStage(f.rect) : f.rect;
+	else {
+		const el = scene.el.querySelector(f.target);
+		if (!el) return { x: 0, y: 0, w: W, h: H };
+		const b = el.getBoundingClientRect();
+		r = { x: b.left, y: b.top, w: b.width, h: b.height };
+	}
+	let zoom = f.zoom || 1;
+	if (f.fit) {
+		const pad = f.pad ?? 48;
+		zoom = Math.min(W / (r.w + pad * 2), H / (r.h + pad * 2), f.maxZoom ?? 2.6);
+	}
+	zoom = Math.max(zoom, 1);
+	const w = W / zoom, h = H / zoom;
+	return { x: clamp(r.x + r.w / 2 - w / 2, 0, W - w), y: clamp(r.y + r.h / 2 - h / 2, 0, H - h), w, h };
+}
+
+window.render = function (t) {
+	const i = scenes.findIndex((x) => t >= x.s.start && t < x.s.end);
+	const cur = scenes[i === -1 ? scenes.length - 1 : i];
+	for (const x of scenes) x.el.style.display = x === cur ? "" : "none";
+	const rt = t - cur.s.start;
+	world.style.transform = "none";
+	cur.update(rt);
+
+	const focuses = cur.s.focus || [{ at: 0, target: "full" }];
+	let k = 0;
+	for (let j = 0; j < focuses.length; j++) if (rt >= focuses[j].at) k = j;
+	const to = focusArea(cur, focuses[k]);
+	const from = k > 0 ? focusArea(cur, focuses[k - 1]) : to;
+	const p = progress(rt, focuses[k].at, focuses[k].dur ?? 1.1);
+	const a = { x: from.x + (to.x - from.x) * p, y: from.y + (to.y - from.y) * p, w: from.w + (to.w - from.w) * p };
+	world.style.transform = `scale(${W / a.w}) translate(${-a.x}px, ${-a.y}px)`;
+
+	const edge = 0.35;
+	const fadeIn = 1 - clamp(rt / edge, 0, 1);
+	const fadeOut = 1 - clamp((cur.s.end - t) / edge, 0, 1);
+	fade.style.opacity = String(Math.max(cur.s.noFadeIn ? 0 : fadeIn, cur.s.noFadeOut ? 0 : fadeOut));
+};
+
+window.stageReady = (async () => {
+	await document.fonts.ready;
+	await Promise.all([...document.images].map((img) => (img.complete ? null : new Promise((r) => (img.onload = img.onerror = r)))));
+	window.render(0);
+	return true;
+})();
+</script>
+</body>
+</html>

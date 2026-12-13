@@ -1,0 +1,27 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "brightwatch-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "afd-leads",
+      // From `wrangler d1 create afd-leads`. Shared with web/wrangler.jsonc.
+      "database_id": "6d88dd9b-5730-481e-8fcf-747ac1b1005a",
+      "migrations_dir": "../db/migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "RATE_LIMIT",
+      // From `wrangler kv namespace create queuewell-rate-limit`.
+      "id": "e136fb2f9c4f4928b211db590540548a"
+    }
+  ],
+  // The deployed lead feed. `npm run dev:mcp` overrides it with the local feed.
+  "vars": { "FEED_URL": "https://brightwatch-feed.navaneeths1998.workers.dev" },
+  "dev": { "port": 8787 }
+}

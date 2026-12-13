@@ -1,0 +1,26 @@
+{
+ "company": {
+  "name": "PostHog",
+  "employees": 159,
+  "industry": "Software",
+  "location": "San Francisco, California, United States",
+  "support_team": 9
+ },
+ "intent": null,
+ "buyer": {
+  "title": "Team Lead, Support"
+ },
+ "quote": {
+  "plan_id": "growth",
+  "plan_name": "Growth",
+  "per_seat_price": 22,
+  "currency": "USD",
+  "billing_period": "month",
+  "seats_requested": 9,
+  "seats_billed": 10,
+  "min_seats": 10,
+  "minimum_applied": true,
+  "total": 220
+ },
+ "seatsBasis": "support_team"
+}

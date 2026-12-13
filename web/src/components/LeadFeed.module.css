@@ -1,0 +1,127 @@
+.feed {
+	margin-top: var(--space-2);
+}
+
+.headline {
+	margin: 0 0 var(--space-4);
+	font-size: var(--size-headline);
+	font-weight: var(--weight-bold);
+	line-height: 1.15;
+}
+
+.status {
+	margin: 0;
+	color: var(--color-secondary);
+}
+
+.layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) var(--panel-width);
+	gap: var(--space-5);
+	align-items: start;
+}
+
+/* Scrolls sideways instead of running under the panel when enrichment adds columns. */
+.tableWrap {
+	min-width: 0;
+	overflow-x: auto;
+}
+
+.table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.table th {
+	text-align: left;
+	font-size: var(--size-label);
+	font-weight: var(--weight-semibold);
+	color: var(--color-secondary);
+	padding: 0 var(--space-3) var(--space-2) 0;
+	border-bottom: var(--line);
+	white-space: nowrap;
+}
+
+.table td {
+	padding: var(--space-3) var(--space-3) var(--space-3) 0;
+	border-bottom: var(--line);
+	vertical-align: top;
+	white-space: nowrap;
+}
+
+/* Free-text columns wrap; every other column stays on one line. */
+.table td.need,
+.table td.wraps {
+	white-space: normal;
+}
+
+.table td.need {
+	width: 100%;
+	min-width: 20ch;
+}
+
+.table td.wraps {
+	min-width: 14ch;
+}
+
+.row {
+	cursor: pointer;
+}
+
+.row:focus-visible {
+	outline: var(--line);
+	outline-color: var(--color-accent);
+}
+
+.row[aria-selected="true"] .domain {
+	color: var(--color-accent);
+	font-weight: var(--weight-bold);
+}
+
+.time {
+	color: var(--color-secondary);
+	white-space: nowrap;
+}
+
+.domain {
+	font-weight: var(--weight-semibold);
+	white-space: nowrap;
+}
+
+.panel {
+	border-left: var(--line);
+	padding-left: var(--space-4);
+	position: sticky;
+	top: var(--space-4);
+}
+
+.panelTitle {
+	margin: 0;
+	font-size: var(--size-body);
+	font-weight: var(--weight-bold);
+	color: var(--color-accent);
+}
+
+.label {
+	margin: 0;
+	font-size: var(--size-label);
+	font-weight: var(--weight-regular);
+	color: var(--color-secondary);
+}
+
+h3.label {
+	margin-top: var(--space-4);
+	padding-bottom: var(--space-1);
+	font-weight: var(--weight-semibold);
+	border-bottom: var(--line);
+}
+
+.block {
+	padding: var(--space-2) 0;
+}
+
+.text {
+	margin: 0;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}

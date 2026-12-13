@@ -1,0 +1,12 @@
+---
+import Base from "../layouts/Base.astro";
+import { config } from "../../../shared/config.ts";
+import { fill } from "../../../shared/template.ts";
+import LeadFeed from "../components/LeadFeed.tsx";
+
+const { vendor, copy } = config;
+---
+
+<Base title={fill(copy.page_title, { vendor: vendor.name })}>
+	<LeadFeed client:load />
+</Base>

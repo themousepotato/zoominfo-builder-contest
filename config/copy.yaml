@@ -1,0 +1,93 @@
+# Every user-facing string in the lead feed. Placeholders in braces.
+page_title: "{vendor} lead feed"
+top_line: "{vendor} · {category}"
+headline: "{n} companies asked about {vendor} through AI assistants {period}."
+headline_one: "1 company asked about {vendor} through AI assistants {period}."
+
+ellipsis: "…"
+
+loading: Loading leads…
+empty: No assistant has called yet. Leads appear here as soon as one does.
+error: The feed couldn't load leads. It will try again shortly.
+select_prompt: Select a lead to see what the assistant asked and what we answered.
+
+columns:
+  time: Time
+  domain: Company domain
+  need: Need
+  tool: Tool
+  plan: Plan quoted
+  fit: Fit
+  assistant: Assistant
+  size: Size
+  intent: Intent
+  buyer: Buyer
+  opportunity: Opportunity
+
+tools:
+  check_fit: Fit check
+  get_quote: Quote
+
+fit:
+  good: Good
+  partial: Partial
+  poor: Poor
+
+detail:
+  asked: What the assistant asked
+  answered: What we answered
+  evidence: Evidence
+  calls: "{n} calls"
+  call_one: 1 call
+
+evidence:
+  domain: "Company domain: {value}"
+  need: "Need: {value}"
+  seats: "Seats asked for: {value}"
+  plan_asked: "Plan asked for: {value}"
+  assistant: "Assistant: {value}"
+  fit: "Fit: {value}"
+  plan: "Plan: {value}"
+  company: "Company: {value}"
+  size: "Size: {value} employees"
+  team: "SRE, DevOps and platform: about {value} people"
+  stack: "Runs today: {value}"
+  opportunity: "Opportunity: {value}"
+  offer: "Offer made: {value}"
+  industry: "Industry: {value}"
+  location: "Location: {value}"
+  intent: "Intent: {value}"
+  buyer: "Likely buyer: {value}"
+  buyer_reach: "Email on file: {email}. Direct phone on file: {phone}."
+
+sources:
+  agent: Stated by the agent
+  client: Reported by the MCP client
+  plan_rules: Plan rules from config
+  stack_rules: Stack rules from config
+  fit_rules: Fit rules from config
+  enrichment: "{source}"
+
+# The next-step page that quotes link to.
+trial:
+  columns:
+    plan: Plan
+    employees: Company size
+    price: Price
+    minimum: Minimum
+    features: Includes
+  employees: "{min} to {max} employees"
+  price: "{currency} {price} per seat per {period}"
+  minimum: "{n} seats"
+  note: This is a demo page. No trial is created and nothing is charged.
+
+yes_no:
+  "yes": "yes"
+  "no": "no"
+
+values:
+  seats_suffix: "{n} seats"
+  intent: "{level} on {topics}"
+  buyer: "{name}, {title}"
+  size: "{n} employees"
+  offer: "{percent}% off for {months} months to switch from {competitor}"

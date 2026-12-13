@@ -1,0 +1,60 @@
+# Fit rules. Needs are matched against the buyer's free-text need, case-insensitively.
+size_range: { min: 1, max: 4999 }
+
+covers:
+  - label: observability
+    keywords: [observability, monitoring, monitor, apm, telemetry]
+  - label: metrics and dashboards
+    keywords: [metrics, dashboard, dashboards, infrastructure monitoring]
+  - label: logs
+    keywords: [logs, logging, log management]
+  - label: tracing
+    keywords: [tracing, traces, distributed tracing, opentelemetry]
+  - label: alerting
+    keywords: [alerting, alerts, on-call, on call, paging, incident]
+
+not_covered:
+  - label: security analytics (SIEM)
+    keywords: [siem, security analytics, threat detection]
+  - label: product analytics
+    keywords: [product analytics, user analytics, funnels]
+  - label: data pipelines
+    keywords: [etl, data pipeline, data warehouse]
+
+# Reason text. Placeholders: {vendor} {covered} {not_covered} {min} {max} {size} {plans}
+reasons:
+  covered: "{vendor} covers {covered}."
+  not_covered: "{vendor} does not cover {not_covered}."
+  no_match: "The need doesn't name anything {vendor} covers or excludes, so fit is unclear."
+  size_in_range: "{size} employees is within the {min} to {max} employees {vendor} serves."
+  size_out_of_range: "{size} employees is outside the {min} to {max} employees {vendor} serves."
+  size_unknown: "Company size is unknown, so the plan could be any of {plans}. Knowing the size would narrow it to one plan."
+
+# Words used to join lists ("a, b and c") and plan ranges ("Starter to Scale").
+words:
+  and: and
+  to: to
+
+# What the enrichment adapter (ZoomInfo) looks up.
+enrichment:
+  source_label: ZoomInfo
+  # Intent topic names must match topics configured in the ZoomInfo account (its intent-topics lookup).
+  # This account has none yet, so intent is skipped. Add names here once topics are set up in ZoomInfo.
+  intent_topics: []
+  # Job titles to find the likely buyer, best first. ZoomInfo matches titles loosely.
+  buyer_roles:
+    - Head of Platform
+    - Head of Infrastructure
+    - Director of Engineering
+    - VP Engineering
+    - SRE Manager
+    - DevOps Manager
+  # Job titles of the people who would use the tool. Their count sizes the seat count.
+  team_titles: [Site Reliability, SRE, DevOps, Platform Engineer, Infrastructure Engineer]
+  # Signal score (60 to 100) at or above which intent counts as high or medium.
+  intent_levels:
+    high: { min_score: 90, label: High }
+    medium: { min_score: 75, label: Medium }
+    low: { label: Low }
+  # Enrichment results are cached per domain so repeat calls don't use ZoomInfo credits.
+  cache_days: 30

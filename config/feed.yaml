@@ -1,0 +1,17 @@
+poll_interval_ms: 5000
+page_size: 50
+need_max_chars: 60
+calls_per_lead: 10
+
+# The headline counts companies whose lead was updated in this window.
+period:
+  days: 7
+  label: in the last 7 days
+
+rate_limits:
+  per_domain: { limit: 30, window_seconds: 3600 }
+  per_client: { limit: 300, window_seconds: 3600 }
+
+# Show the likely buyer as initials and title ("S. L., Head of Support") instead of a full name.
+# Keep this on for anything recorded or shared publicly.
+mask_buyer_names: true

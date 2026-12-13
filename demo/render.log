@@ -1,0 +1,146 @@
+frame 0/4558 (0s)
+frame 300/4558 (16s)
+frame 600/4558 (32s)
+frame 900/4558 (50s)
+frame 1200/4558 (70s)
+frame 1500/4558 (91s)
+frame 1800/4558 (111s)
+frame 2100/4558 (129s)
+frame 2400/4558 (149s)
+frame 2700/4558 (179s)
+frame 3000/4558 (214s)
+frame 3300/4558 (240s)
+frame 3600/4558 (261s)
+frame 3900/4558 (281s)
+frame 4200/4558 (301s)
+frame 4500/4558 (316s)
+rendered 4558 frames in 319s
+ffmpeg version n9.0.2 Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 16 (GCC)
+  configuration: --prefix=/usr --disable-debug --disable-static --disable-stripping --enable-amf --enable-avisynth --enable-cuda-llvm --enable-lto --enable-fontconfig --enable-frei0r --enable-gmp --enable-gnutls --enable-gpl --enable-ladspa --enable-lcms2 --enable-libaom --enable-libass --enable-libbluray --enable-libbs2b --enable-libdav1d --enable-libdrm --enable-libdvdnav --enable-libdvdread --enable-libfreetype --enable-libfribidi --enable-libgsm --enable-libharfbuzz --enable-libiec61883 --enable-libjack --enable-libjxl --enable-libmodplug --enable-libmp3lame --enable-libopencore_amrnb --enable-libopencore_amrwb --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-libplacebo --enable-libpulse --enable-librav1e --enable-librsvg --enable-librubberband --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libtheora --enable-libv4l2 --enable-libvidstab --enable-libvmaf --enable-libvorbis --enable-libvpl --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxcb --enable-libxml2 --enable-libxvid --enable-libzimg --enable-libzmq --enable-nvdec --enable-nvenc --enable-opencl --enable-opengl --enable-shared --enable-vapoursynth --enable-version3 --enable-vulkan --disable-decoder=magicyuv
+  libavutil      61.  1.102 / 61.  1.102
+  libavcodec     63.  1.102 / 63.  1.102
+  libavformat    63.  1.102 / 63.  1.102
+  libavdevice    63.  1.102 / 63.  1.102
+  libavfilter    12.  1.102 / 12.  1.102
+  libswscale     10.  1.102 / 10.  1.102
+  libswresample   7.  1.102 /  7.  1.102
+Input #0, image2, from 'frames/%06d.jpg':
+  Duration: 00:02:31.93, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: mjpeg (Baseline), yuvj420p(pc, bt470bg/unknown/unknown), 1920x1080 [SAR 1:1 DAR 16:9], 30 fps, 30 tbr, 30 tbn
+[aist#1:0/pcm_s16le @ 0x5582d1959fc0] Guessed Channel Layout: mono
+Input #1, wav, from '/home/themousepotato/workspace/zoominfo-builder-contest/demo/audio/hook.wav':
+  Duration: 00:00:14.89, bitrate: 384 kb/s
+  Stream #1:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 24000 Hz, mono, s16, 384 kb/s
+[aist#2:0/pcm_s16le @ 0x5582d1b8f7c0] Guessed Channel Layout: mono
+Input #2, wav, from '/home/themousepotato/workspace/zoominfo-builder-contest/demo/audio/g2start.wav':
+  Duration: 00:00:12.35, bitrate: 384 kb/s
+  Stream #2:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 24000 Hz, mono, s16, 384 kb/s
+[aist#3:0/pcm_s16le @ 0x5582d19945c0] Guessed Channel Layout: mono
+Input #3, wav, from '/home/themousepotato/workspace/zoominfo-builder-contest/demo/audio/g2switch.wav':
+  Duration: 00:00:04.57, bitrate: 384 kb/s
+  Stream #3:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 24000 Hz, mono, s16, 384 kb/s
+[aist#4:0/pcm_s16le @ 0x5582d19f8140] Guessed Channel Layout: mono
+Input #4, wav, from '/home/themousepotato/workspace/zoominfo-builder-contest/demo/audio/g2wrong.wav':
+  Duration: 00:00:16.30, bitrate: 384 kb/s
+  Stream #4:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 24000 Hz, mono, s16, 384 kb/s
+[aist#5:0/pcm_s16le @ 0x5582d1d03b40] Guessed Channel Layout: mono
+Input #5, wav, from '/home/themousepotato/workspace/zoominfo-builder-contest/demo/audio/title.wav':
+  Duration: 00:00:04.03, bitrate: 384 kb/s
+  Stream #5:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 24000 Hz, mono, s16, 384 kb/s
+[aist#6:0/pcm_s16le @ 0x5582d1cf0500] Guessed Channel Layout: mono
+Input #6, wav, from '/home/themousepotato/workspace/zoominfo-builder-contest/demo/audio/diagram.wav':
+  Duration: 00:00:18.99, bitrate: 384 kb/s
+  Stream #6:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 24000 Hz, mono, s16, 384 kb/s
+[aist#7:0/pcm_s16le @ 0x5582d1da2640] Guessed Channel Layout: mono
+Input #7, wav, from '/home/themousepotato/workspace/zoominfo-builder-contest/demo/audio/ask.wav':
+  Duration: 00:00:07.96, bitrate: 384 kb/s
+  Stream #7:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 24000 Hz, mono, s16, 384 kb/s
+[aist#8:0/pcm_s16le @ 0x5582d1df1140] Guessed Channel Layout: mono
+Input #8, wav, from '/home/themousepotato/workspace/zoominfo-builder-contest/demo/audio/calls.wav':
+  Duration: 00:00:08.32, bitrate: 384 kb/s
+  Stream #8:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 24000 Hz, mono, s16, 384 kb/s
+[aist#9:0/pcm_s16le @ 0x5582d1f69980] Guessed Channel Layout: mono
+Input #9, wav, from '/home/themousepotato/workspace/zoominfo-builder-contest/demo/audio/wow.wav':
+  Duration: 00:00:21.29, bitrate: 384 kb/s
+  Stream #9:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 24000 Hz, mono, s16, 384 kb/s
+[aist#10:0/pcm_s16le @ 0x5582d202f600] Guessed Channel Layout: mono
+Input #10, wav, from '/home/themousepotato/workspace/zoominfo-builder-contest/demo/audio/feed.wav':
+  Duration: 00:00:04.31, bitrate: 384 kb/s
+  Stream #10:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 24000 Hz, mono, s16, 384 kb/s
+[aist#11:0/pcm_s16le @ 0x5582d20b9a00] Guessed Channel Layout: mono
+Input #11, wav, from '/home/themousepotato/workspace/zoominfo-builder-contest/demo/audio/evidence.wav':
+  Duration: 00:00:09.19, bitrate: 384 kb/s
+  Stream #11:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 24000 Hz, mono, s16, 384 kb/s
+[aist#12:0/pcm_s16le @ 0x5582d216b5c0] Guessed Channel Layout: mono
+Input #12, wav, from '/home/themousepotato/workspace/zoominfo-builder-contest/demo/audio/trust.wav':
+  Duration: 00:00:07.45, bitrate: 384 kb/s
+  Stream #12:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 24000 Hz, mono, s16, 384 kb/s
+[aist#13:0/pcm_s16le @ 0x5582d20563c0] Guessed Channel Layout: mono
+Input #13, wav, from '/home/themousepotato/workspace/zoominfo-builder-contest/demo/audio/trial.wav':
+  Duration: 00:00:02.28, bitrate: 384 kb/s
+  Stream #13:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 24000 Hz, mono, s16, 384 kb/s
+[aist#14:0/pcm_s16le @ 0x5582d1b54840] Guessed Channel Layout: mono
+Input #14, wav, from '/home/themousepotato/workspace/zoominfo-builder-contest/demo/audio/close.wav':
+  Duration: 00:00:11.11, bitrate: 384 kb/s
+  Stream #14:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 24000 Hz, mono, s16, 384 kb/s
+Stream mapping:
+  Stream #1:0 (pcm_s16le) -> adelay:default
+  Stream #2:0 (pcm_s16le) -> adelay:default
+  Stream #3:0 (pcm_s16le) -> adelay:default
+  Stream #4:0 (pcm_s16le) -> adelay:default
+  Stream #5:0 (pcm_s16le) -> adelay:default
+  Stream #6:0 (pcm_s16le) -> adelay:default
+  Stream #7:0 (pcm_s16le) -> adelay:default
+  Stream #8:0 (pcm_s16le) -> adelay:default
+  Stream #9:0 (pcm_s16le) -> adelay:default
+  Stream #10:0 (pcm_s16le) -> adelay:default
+  Stream #11:0 (pcm_s16le) -> adelay:default
+  Stream #12:0 (pcm_s16le) -> adelay:default
+  Stream #13:0 (pcm_s16le) -> adelay:default
+  Stream #14:0 (pcm_s16le) -> adelay:default
+  Stream #0:0 -> #0:0 (mjpeg (native) -> h264 (libx264))
+  apad:default -> Stream #0:1 (aac)
+Press [q] to stop, [?] for help
+[swscaler @ 0x7fa2a4020740] deprecated pixel format used, make sure you did set range correctly
+[libx264 @ 0x5582d1dc66c0] using SAR=1/1
+[libx264 @ 0x5582d1dc66c0] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 0x5582d1dc66c0] profile High, level 5.0, 4:2:0, 8-bit
+[libx264 @ 0x5582d1dc66c0] 264 - core 165 r3222 b35605a - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=5 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=8 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=2 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=18 lookahead_threads=3 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=3 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=25 scenecut=40 intra_refresh=0 rc_lookahead=50 rc=crf mbtree=1 crf=18.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, mp4, to 'agent-front-desk-demo.mp4':
+  Metadata:
+    encoder         : Lavf63.1.102
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(pc, bt470bg/unknown/unknown, progressive), 1920x1080 [SAR 1:1 DAR 16:9], q=2-31, 30 fps, 15360 tbn
+    Metadata:
+      encoder         : Lavc63.1.102 libx264
+    Side data:
+      ICC Profile: (456 bytes)
+      CPB properties: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+  Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 192 kb/s
+    Metadata:
+      encoder         : Lavc63.1.102 aac
+frame=    5 fps=0.0 q=24.0 size=       0KiB time=00:00:02.53 bitrate=   0.2kbits/s speed=5.06x elapsed=0:00:00.50    frame=   81 fps= 81 q=24.0 size=       0KiB time=00:00:05.03 bitrate=   0.1kbits/s speed=5.03x elapsed=0:00:01.00    frame=  178 fps=118 q=24.0 size=     256KiB time=00:00:08.32 bitrate= 252.1kbits/s speed=5.53x elapsed=0:00:01.50    frame=  242 fps=121 q=24.0 size=     256KiB time=00:00:10.41 bitrate= 201.5kbits/s speed=5.19x elapsed=0:00:02.00    frame=  242 fps= 97 q=24.0 size=     256KiB time=00:00:10.41 bitrate= 201.5kbits/s speed=4.16x elapsed=0:00:02.50    frame=  321 fps=107 q=24.0 size=     256KiB time=00:00:10.83 bitrate= 193.5kbits/s speed=3.61x elapsed=0:00:03.00    frame=  415 fps=118 q=24.0 size=     256KiB time=00:00:14.16 bitrate= 148.1kbits/s speed=4.04x elapsed=0:00:03.50    frame=  493 fps=123 q=24.0 size=     512KiB time=00:00:16.46 bitrate= 254.7kbits/s speed=4.11x elapsed=0:00:04.00    frame=  590 fps=131 q=24.0 size=     512KiB time=00:00:19.69 bitrate= 213.0kbits/s speed=4.37x elapsed=0:00:04.50    frame=  689 fps=138 q=24.0 size=     768KiB time=00:00:23.04 bitrate= 273.1kbits/s speed= 4.6x elapsed=0:00:05.00    frame=  786 fps=143 q=24.0 size=     768KiB time=00:00:26.26 bitrate= 239.6kbits/s speed=4.77x elapsed=0:00:05.50    frame=  863 fps=144 q=24.0 size=     768KiB time=00:00:28.86 bitrate= 218.0kbits/s speed=4.81x elapsed=0:00:06.00    frame=  947 fps=146 q=24.0 size=    1024KiB time=00:00:31.70 bitrate= 264.6kbits/s speed=4.87x elapsed=0:00:06.50    frame= 1017 fps=145 q=24.0 size=    1024KiB time=00:00:34.00 bitrate= 246.7kbits/s speed=4.85x elapsed=0:00:07.00    frame= 1112 fps=148 q=24.0 size=    1280KiB time=00:00:37.24 bitrate= 281.5kbits/s speed=4.96x elapsed=0:00:07.50    frame= 1209 fps=151 q=24.0 size=    1280KiB time=00:00:40.36 bitrate= 259.8kbits/s speed=5.04x elapsed=0:00:08.00    frame= 1308 fps=154 q=24.0 size=    1280KiB time=00:00:43.75 bitrate= 239.7kbits/s speed=5.14x elapsed=0:00:08.50    frame= 1410 fps=157 q=24.0 size=    1536KiB time=00:00:47.08 bitrate= 267.3kbits/s speed=5.23x elapsed=0:00:09.00    frame= 1496 fps=157 q=24.0 size=    1536KiB time=00:00:50.00 bitrate= 251.6kbits/s speed=5.26x elapsed=0:00:09.50    frame= 1592 fps=159 q=24.0 size=    1536KiB time=00:00:53.20 bitrate= 236.5kbits/s speed=5.32x elapsed=0:00:10.00    frame= 1686 fps=160 q=24.0 size=    1792KiB time=00:00:56.23 bitrate= 261.1kbits/s speed=5.35x elapsed=0:00:10.50    frame= 1780 fps=162 q=24.0 size=    1792KiB time=00:00:59.43 bitrate= 247.0kbits/s speed= 5.4x elapsed=0:00:11.00    frame= 1881 fps=163 q=24.0 size=    1792KiB time=00:01:02.80 bitrate= 233.7kbits/s speed=5.46x elapsed=0:00:11.50    frame= 1974 fps=164 q=24.0 size=    2048KiB time=00:01:05.87 bitrate= 254.7kbits/s speed=5.49x elapsed=0:00:12.00    frame= 2066 fps=165 q=24.0 size=    2048KiB time=00:01:08.94 bitrate= 243.3kbits/s speed=5.51x elapsed=0:00:12.50    frame= 2158 fps=166 q=24.0 size=    2048KiB time=00:01:12.02 bitrate= 233.0kbits/s speed=5.54x elapsed=0:00:13.00    frame= 2234 fps=165 q=24.0 size=    2304KiB time=00:01:14.49 bitrate= 253.4kbits/s speed=5.51x elapsed=0:00:13.50    frame= 2312 fps=165 q=24.0 size=    2304KiB time=00:01:17.18 bitrate= 244.5kbits/s speed=5.51x elapsed=0:00:14.00    frame= 2398 fps=165 q=24.0 size=    2304KiB time=00:01:19.95 bitrate= 236.1kbits/s speed=5.51x elapsed=0:00:14.51    frame= 2468 fps=164 q=24.0 size=    2560KiB time=00:01:22.34 bitrate= 254.7kbits/s speed=5.49x elapsed=0:00:15.01    frame= 2529 fps=163 q=24.0 size=    2816KiB time=00:01:24.39 bitrate= 273.3kbits/s speed=5.44x elapsed=0:00:15.51    frame= 2594 fps=162 q=24.0 size=    3072KiB time=00:01:26.69 bitrate= 290.3kbits/s speed=5.42x elapsed=0:00:16.01    frame= 2668 fps=162 q=24.0 size=    3072KiB time=00:01:29.08 bitrate= 282.5kbits/s speed= 5.4x elapsed=0:00:16.51    frame= 2736 fps=161 q=24.0 size=    3328KiB time=00:01:31.26 bitrate= 298.7kbits/s speed=5.37x elapsed=0:00:17.01    frame= 2786 fps=159 q=21.0 size=    3584KiB time=00:01:32.97 bitrate= 315.8kbits/s speed=5.31x elapsed=0:00:17.51    frame= 2825 fps=157 q=24.0 size=    4096KiB time=00:01:34.25 bitrate= 356.0kbits/s speed=5.23x elapsed=0:00:18.01    frame= 2847 fps=154 q=24.0 size=    4864KiB time=00:01:35.01 bitrate= 419.4kbits/s speed=5.13x elapsed=0:00:18.51    frame= 2876 fps=151 q=24.0 size=    5888KiB time=00:01:35.97 bitrate= 502.6kbits/s speed=5.05x elapsed=0:00:19.01    frame= 2940 fps=151 q=24.0 size=    5888KiB time=00:01:38.06 bitrate= 491.8kbits/s speed=5.03x elapsed=0:00:19.51    frame= 3004 fps=150 q=24.0 size=    5888KiB time=00:01:40.22 bitrate= 481.3kbits/s speed=5.01x elapsed=0:00:20.01    frame= 3059 fps=149 q=24.0 size=    5888KiB time=00:01:42.03 bitrate= 472.7kbits/s speed=4.97x elapsed=0:00:20.51    frame= 3136 fps=149 q=24.0 size=    6144KiB time=00:01:44.57 bitrate= 481.3kbits/s speed=4.98x elapsed=0:00:21.01    frame= 3220 fps=150 q=24.0 size=    6400KiB time=00:01:47.37 bitrate= 488.3kbits/s speed=4.99x elapsed=0:00:21.51    frame= 3297 fps=150 q=24.0 size=    6400KiB time=00:01:49.86 bitrate= 477.2kbits/s speed=4.99x elapsed=0:00:22.01    frame= 3352 fps=149 q=24.0 size=    6656KiB time=00:01:51.82 bitrate= 487.6kbits/s speed=4.97x elapsed=0:00:22.51    frame= 3417 fps=148 q=24.0 size=    6656KiB time=00:01:53.98 bitrate= 478.4kbits/s speed=4.95x elapsed=0:00:23.01    frame= 3478 fps=148 q=24.0 size=    6912KiB time=00:01:56.01 bitrate= 488.1kbits/s speed=4.93x elapsed=0:00:23.51    frame= 3511 fps=146 q=24.0 size=    7936KiB time=00:01:57.09 bitrate= 555.2kbits/s speed=4.88x elapsed=0:00:24.01    frame= 3570 fps=146 q=24.0 size=    7936KiB time=00:01:59.01 bitrate= 546.2kbits/s speed=4.85x elapsed=0:00:24.51    frame= 3598 fps=144 q=24.0 size=    8704KiB time=00:01:59.97 bitrate= 594.3kbits/s speed= 4.8x elapsed=0:00:25.01    frame= 3667 fps=144 q=24.0 size=    8960KiB time=00:02:02.32 bitrate= 600.0kbits/s speed=4.79x elapsed=0:00:25.51    frame= 3718 fps=143 q=24.0 size=    9472KiB time=00:02:04.03 bitrate= 625.6kbits/s speed=4.77x elapsed=0:00:26.01    frame= 3756 fps=142 q=24.0 size=   10240KiB time=00:02:05.26 bitrate= 669.6kbits/s speed=4.72x elapsed=0:00:26.52    frame= 3846 fps=142 q=24.0 size=   10496KiB time=00:02:08.29 bitrate= 670.2kbits/s speed=4.75x elapsed=0:00:27.02    frame= 3942 fps=143 q=24.0 size=   10496KiB time=00:02:11.45 bitrate= 654.1kbits/s speed=4.78x elapsed=0:00:27.52    frame= 4023 fps=144 q=24.0 size=   10752KiB time=00:02:14.14 bitrate= 656.6kbits/s speed=4.79x elapsed=0:00:28.02    frame= 4079 fps=143 q=24.0 size=   10752KiB time=00:02:16.04 bitrate= 647.4kbits/s speed=4.77x elapsed=0:00:28.52    frame= 4121 fps=142 q=24.0 size=   11264KiB time=00:02:17.51 bitrate= 671.0kbits/s speed=4.74x elapsed=0:00:29.02    frame= 4157 fps=141 q=24.0 size=   12032KiB time=00:02:18.62 bitrate= 711.0kbits/s speed= 4.7x elapsed=0:00:29.52    frame= 4246 fps=141 q=24.0 size=   12288KiB time=00:02:23.93 bitrate= 699.4kbits/s speed=4.79x elapsed=0:00:30.02    frame= 4373 fps=143 q=24.0 size=   12288KiB time=00:02:28.20 bitrate= 679.2kbits/s speed=4.86x elapsed=0:00:30.52    frame= 4507 fps=145 q=24.0 size=   12544KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:31.02    [mp4 @ 0x5582d1d287c0] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 0x5582d194db00] video:9818KiB audio:2766KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.300519%
+frame= 4558 fps=146 q=-1.0 Lsize=   12748KiB time=00:02:31.91 bitrate= 687.5kbits/s speed=4.88x elapsed=0:00:31.13    
+[libx264 @ 0x5582d1dc66c0] frame I:24    Avg QP: 6.01  size: 55037
+[libx264 @ 0x5582d1dc66c0] frame P:1371  Avg QP:13.99  size:  5240
+[libx264 @ 0x5582d1dc66c0] frame B:3163  Avg QP:12.26  size:   489
+[libx264 @ 0x5582d1dc66c0] consecutive B-frames:  6.0%  3.6%  2.6% 87.8%
+[libx264 @ 0x5582d1dc66c0] mb I  I16..4: 73.1% 17.2%  9.7%
+[libx264 @ 0x5582d1dc66c0] mb P  I16..4:  0.9%  0.5%  0.4%  P16..4:  1.2%  0.5%  0.3%  0.0%  0.0%    skip:96.2%
+[libx264 @ 0x5582d1dc66c0] mb B  I16..4:  0.1%  0.0%  0.0%  B16..8:  1.0%  0.1%  0.0%  direct: 0.1%  skip:98.7%  L0:60.3% L1:33.3% BI: 6.4%
+[libx264 @ 0x5582d1dc66c0] 8x8 transform intra:23.2% inter:20.4%
+[libx264 @ 0x5582d1dc66c0] direct mvs  spatial:81.5% temporal:18.5%
+[libx264 @ 0x5582d1dc66c0] coded y,uvDC,uvAC intra: 11.3% 2.5% 1.5% inter: 0.4% 0.1% 0.0%
+[libx264 @ 0x5582d1dc66c0] i16 v,h,dc,p: 72% 26%  1%  0%
+[libx264 @ 0x5582d1dc66c0] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 29% 10% 58%  0%  0%  0%  0%  0%  1%
+[libx264 @ 0x5582d1dc66c0] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 30% 14% 20%  4%  6%  6%  6%  5%  8%
+[libx264 @ 0x5582d1dc66c0] i8c dc,h,v,p: 92%  6%  2%  0%
+[libx264 @ 0x5582d1dc66c0] Weighted P-Frames: Y:10.6% UV:5.8%
+[libx264 @ 0x5582d1dc66c0] ref P L0: 64.3%  5.9% 15.3%  7.3%  5.0%  2.1%  0.3%
+[libx264 @ 0x5582d1dc66c0] ref B L0: 46.5% 44.7%  7.3%  1.5%
+[libx264 @ 0x5582d1dc66c0] ref B L1: 94.4%  5.6%
+[libx264 @ 0x5582d1dc66c0] kb/s:529.34
+[aac @ 0x5582d1e67cc0] Qavg: 62859.152
+wrote agent-front-desk-demo.mp4
+exit 0

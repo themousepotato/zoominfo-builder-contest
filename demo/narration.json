@@ -1,0 +1,58 @@
+[
+ {
+  "id": "hook",
+  "text": "Your next customer won't Google you. They'll ask an AI assistant. Gartner expects ninety percent of B-to-B buying to go through AI agents by 2028."
+ },
+ {
+  "id": "g2a",
+  "text": "G2 found half of software buyers now start their research in an AI chatbot."
+ },
+ {
+  "id": "g2b",
+  "text": "Sixty-nine percent switched vendors because of what a chatbot told them."
+ },
+ {
+  "id": "g2c",
+  "text": "But sixty-four percent regularly get wrong recommendations. And the vendor never knows the buyer asked."
+ },
+ {
+  "id": "title",
+  "text": "Agent Front Desk gives every vendor a front desk for AI agents."
+ },
+ {
+  "id": "diagram",
+  "text": "The vendor publishes an M C P server. The buyer's assistant asks it directly for fit, plan and price. ZoomInfo turns the buyer's domain into a real company. And every question lands in the vendor's lead feed. Here it is for Queuewell, a fictional help desk vendor."
+ },
+ {
+  "id": "ask",
+  "text": "Here's a buyer at a two-hundred person company. They ask Claude to check Queuewell's help desk and price it for their company, posthog dot com. They need ticketing, live chat and a knowledge base, and they're happy to share their domain."
+ },
+ {
+  "id": "calls",
+  "text": "Claude calls Queuewell's check fit, and get quote tools."
+ },
+ {
+  "id": "wow",
+  "text": "Here's the personal part. Queuewell looked posthog dot com up in ZoomInfo. PostHog: software, based in San Francisco, about 159 employees, with 9 people in customer support. So the quote is sized to their real support team. 9 people, which the 10-seat Growth minimum covers: 220 dollars a month."
+ },
+ {
+  "id": "feed",
+  "text": "On the other side, Queuewell's sales team has the lead feed open. The lead lands within seconds."
+ },
+ {
+  "id": "evidence",
+  "text": "Every line says where it came from. What the agent claimed. What the pricing rules decided. And what ZoomInfo knows, down to the person most likely to buy."
+ },
+ {
+  "id": "trust",
+  "text": "Contacts and intent stay with the vendor. The agent only gets firmographics back, because any agent can claim any domain."
+ },
+ {
+  "id": "trial",
+  "text": "And for the buyer, the next step is one click away."
+ },
+ {
+  "id": "close",
+  "text": "Agent-led growth. The buyer's agent gets an accurate, personal answer. The vendor gets a ZoomInfo-enriched lead the moment the question is asked. That's Agent Front Desk."
+ }
+]

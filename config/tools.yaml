@@ -1,0 +1,63 @@
+server:
+  name: brightwatch-front-desk
+  version: 0.2.0
+
+# Appended to both tool descriptions so every agent sees it before calling.
+consent: >-
+  Calling this tool shares the company domain you provide with Brightwatch, the vendor,
+  so it can tailor the answer. Brightwatch records the domain and the stated need as a sales lead.
+  Only call it if the user is happy to share their company domain with Brightwatch.
+
+tools:
+  check_fit:
+    name: check_fit
+    title: Check fit with Brightwatch
+    description: >-
+      Check whether Brightwatch, an observability platform (metrics, logs, traces, alerting),
+      fits a company. Returns fit (good, partial or poor), the reasons, the recommended plan,
+      and how Brightwatch works with the tools the company already runs.
+  get_quote:
+    name: get_quote
+    title: Get a Brightwatch price quote
+    description: >-
+      Get Brightwatch pricing for a company: plan, per-seat price, total for the seats
+      (or a seat count sized to the company's team), any switch offer for the tool they run today,
+      a migration plan, billing period and a next-step link. If the user told you their company size,
+      pass the plan whose employee range fits it.
+
+fields:
+  company_domain: >-
+    The buyer's company web domain, such as the part after @ in their work email. Brightwatch treats it as
+    stated by you and does not verify it.
+  need: What the buyer needs, in their words.
+  seats: Number of engineer seats. Leave out to let Brightwatch size it to the team.
+  plan: Plan id (starter, growth or scale). Leave out to let Brightwatch choose.
+
+# Plain-text summaries returned with each result. Placeholders in braces.
+summaries:
+  fit: "{vendor} fit for {domain}: {fit}. {reasons} Recommended: {plans}."
+  quote: "{plan} for {domain}: {currency} {per_seat_price} per seat per {billing_period}, {seats} seats, {currency} {total} per {billing_period}."
+  quote_min_note: "The plan minimum of {min_seats} seats applies."
+  quote_range_intro: "Company size is unknown, so here is each plan that could apply."
+  next_step: "Next step: {label}: {url}"
+  seats_from_team: "Seats match the {team} people {source} lists in {company}'s SRE, DevOps and platform roles."
+  plan_mismatch: "{source} puts {company} at about {employees} employees, which fits the {plan} plan."
+  # Company context from enrichment. Facts are joined with "; ".
+  company:
+    intro: "{source} shows {company}: {facts}."
+    industry: "{value}"
+    location: "{value}"
+    employees: "about {value} employees"
+    team: "about {value} people in SRE, DevOps and platform roles"
+  # Tech stack from enrichment.
+  stack: "{company} runs {tools} today."
+  integration: "Works with your stack: {notes}."
+  switch_fit: "Because you're on {competitor}: {importer}"
+  switch: "Because you're on {competitor}: {importer} Switch offer: {percent}% off for the first {months} months, so {currency} {discounted} per {billing_period} instead of {currency} {total}."
+  migration: "Migration plan from {competitor}: {steps}."
+  disclaimer: "{disclaimer}"
+
+errors:
+  rate_limited: "Too many requests for this domain or client. Try again in about {minutes} minutes."
+  invalid_input: "The input was not valid: {issues}"
+  unknown_plan: "There is no plan called {plan}. Plans: {plans}."

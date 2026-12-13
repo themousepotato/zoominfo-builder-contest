@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "es2023",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "verbatimModuleSyntax": false,
+    "jsx": "preserve",
+    "jsxImportSource": "@solidjs/web",
+    "types": ["@cloudflare/workers-types", "node", "astro/client"]
+  },
+  "include": ["shared", "mcp/src", "web/src", "tests", "scripts", "vitest.config.ts"],
+  "exclude": ["web/dist", "web/.astro"]
+}
