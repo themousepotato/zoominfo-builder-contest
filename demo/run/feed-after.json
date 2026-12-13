@@ -1,8 +1,8 @@
 {
- "height": 2028,
+ "height": 2589,
  "headline": [
   {
-   "text": "1 company asked about Queuewell through AI assistants in the last 7 days.",
+   "text": "1 company asked about Brightwatch through AI assistants in the last 7 days.",
    "rect": {
     "x": 40,
     "y": 66.1875,
@@ -13,18 +13,18 @@
  ],
  "rows": [
   {
-   "text": "2:11 AM posthog.com 200-person company needing email ticketing, live chat and… Quote Growth Good claude-code 159 employees A. R., Team Lead, Support",
+   "text": "2:58 AM vanta.com An observability tool (metrics, logs, traces, alerting)… Quote Scale Good claude-code 1000 employees Competitive displacement, currently on Datadog D. K., Vice President, Engineering",
    "rect": {
     "x": 40,
     "y": 162.875,
     "w": 1420,
-    "h": 77.78125
+    "h": 122.5625
    }
   }
  ],
  "header": [
   {
-   "text": "Time Company domain Need Tool Plan quoted Fit Assistant Size Buyer",
+   "text": "Time Company domain Need Tool Plan quoted Fit Assistant Size Opportunity Buyer",
    "rect": {
     "x": 40,
     "y": 136.1875,
@@ -35,18 +35,18 @@
  ],
  "panel": [
   {
-   "text": "posthog.com 2 calls What the assistant asked Quote · 2:11 AM 200-person company needing email ticketing, live chat and a knowledge base. Fit check · 2:11 AM 200-person company needing email ticketing, live chat and a knowledge base. What we answered Quote ZoomInfo shows PostHog: Software; San Francisco, California, United States; about 159 employees; about 9 people in customer support. Growth for posthog.com: USD 22 per seat per month, 10 seats, USD 220 per month. Seats match the 9 people ZoomInfo lists in PostHog's customer support team. The plan minimum of 10 seats applies. Next step: Start a Queuewell trial: https://queuewell-feed.navaneeths1998.workers.dev/trial Queuewell is a fictional demo vendor. Its plans, prices and features are invented for this demo and are not an offer. Fit check ZoomInfo shows PostHog: Software; San Francisco, California, United States; about 159 employees; about 9 people in customer support. Queuewell fit for posthog.com: good. Queuewell covers help desk ticketing, live chat and knowledge base. 159 employees is within the 1 to 4999 employees Queuewell serves. Recommended: Growth. Queuewell is a fictional demo vendor. Its plans, prices and features are invented for this demo and are not an offer. Evidence Company domain: posthog.com Stated by the agent Need: 200-person company needing email ticketing, live chat and a knowledge base. Stated by the agent Plan asked for: growth Stated by the agent Assistant: claude-code Reported by the MCP client Fit: Good Fit rules from config Plan: Growth Plan rules from config Company: PostHog ZoomInfo Size: 159 employees ZoomInfo Support team: about 9 people ZoomInfo Industry: Software ZoomInfo Location: San Francisco, California, United States ZoomInfo Likely buyer: A. R., Team Lead, Support ZoomInfo Email on file: yes. Direct phone on file: no. ZoomInfo",
+   "text": "vanta.com 2 calls What the assistant asked Quote · 2:58 AM An observability tool (metrics, logs, traces, alerting) for our engineering team. Fit check · 2:58 AM An observability tool (metrics, logs, traces, alerting) for our engineering team. What we answered Quote ZoomInfo shows Vanta: Software; San Francisco, California, United States; about 1000 employees; about 447 people in engineering roles. Vanta runs Datadog, AWS and Azure today. Works with your stack: native AWS integration, set up in minutes; native Azure integration. Scale for vanta.com: USD 45 per seat per month, 447 seats, USD 20115 per month. Seats match the 447 people ZoomInfo lists in Vanta's engineering roles. Because you're on Datadog: The Datadog importer moves dashboards, monitors and alerts across in a day. Switch offer: 20% off for the first 12 months, so USD 16092 per month instead of USD 20115. Migration plan from Datadog: Day 1, connect AWS and import Datadog dashboards and monitors; Week 1, run both side by side and compare alerts; Week 2, move paging to Brightwatch and remove the Datadog agents. Next step: Start a Brightwatch trial: https://brightwatch-feed.navaneeths1998.workers.dev/trial Brightwatch is a fictional demo vendor. Its plans, prices, features and offers are invented for this demo and are not an offer. Fit check ZoomInfo shows Vanta: Software; San Francisco, California, United States; about 1000 employees; about 447 people in engineering roles. Vanta runs Datadog, AWS and Azure today. Works with your stack: native AWS integration, set up in minutes; native Azure integration. Because you're on Datadog: The Datadog importer moves dashboards, monitors and alerts across in a day. Brightwatch fit for vanta.com: good. Brightwatch covers observability, metrics and dashboards, logs, tracing and alerting. 1000 employees is within the 1 to 4999 employees Brightwatch serves. Recommended: Scale. Brightwatch is a fictional demo vendor. Its plans, prices, features and offers are invented for this demo and are not an offer. Evidence Company domain: vanta.com Stated by the agent Need: An observability tool (metrics, logs, traces, alerting) for our engineering team. Stated by the agent Assistant: claude-code Reported by the MCP client Fit: Good Fit rules from config Plan: Scale Plan rules from config Company: Vanta ZoomInfo Size: 1000 employees ZoomInfo Engineering: about 447 people ZoomInfo Runs today: Datadog, AWS, Azure ZoomInfo Opportunity: Competitive displacement, currently on Datadog Stack rules from config Industry: Software ZoomInfo Location: San Francisco, California, United States ZoomInfo Offer made: 20% off for 12 months to switch from Datadog Stack rules from config Likely buyer: D. K., Vice President, Engineering ZoomInfo Email on file: yes. Direct phone on file: yes. ZoomInfo",
    "rect": {
     "x": 1500,
     "y": 136.1875,
     "w": 380,
-    "h": 1793.296875
+    "h": 2354.265625
    }
   }
  ],
  "blocks": [
   {
-   "text": "Quote · 2:11 AM 200-person company needing email ticketing, live chat and a knowledge base.",
+   "text": "Quote · 2:58 AM An observability tool (metrics, logs, traces, alerting) for our engineering team.",
    "rect": {
     "x": 1525,
     "y": 223.953125,
@@ -55,7 +55,7 @@
    }
   },
   {
-   "text": "Fit check · 2:11 AM 200-person company needing email ticketing, live chat and a knowledge base.",
+   "text": "Fit check · 2:58 AM An observability tool (metrics, logs, traces, alerting) for our engineering team.",
    "rect": {
     "x": 1525,
     "y": 302.921875,
@@ -64,55 +64,46 @@
    }
   },
   {
-   "text": "Quote ZoomInfo shows PostHog: Software; San Francisco, California, United States; about 159 employees; about 9 people in customer support. Growth for posthog.com: USD 22 per seat per month, 10 seats, USD 220 per month. Seats match the 9 people ZoomInfo lists in PostHog's customer support team. The plan minimum of 10 seats applies. Next step: Start a Queuewell trial: https://queuewell-feed.navaneeths1998.workers.dev/trial Queuewell is a fictional demo vendor. Its plans, prices and features are invented for this demo and are not an offer.",
+   "text": "Quote ZoomInfo shows Vanta: Software; San Francisco, California, United States; about 1000 employees; about 447 people in engineering roles. Vanta runs Datadog, AWS and Azure today. Works with your stack: native AWS integration, set up in minutes; native Azure integration. Scale for vanta.com: USD 45 per seat per month, 447 seats, USD 20115 per month. Seats match the 447 people ZoomInfo lists in Vanta's engineering roles. Because you're on Datadog: The Datadog importer moves dashboards, monitors and alerts across in a day. Switch offer: 20% off for the first 12 months, so USD 16092 per month instead of USD 20115. Migration plan from Datadog: Day 1, connect AWS and import Datadog dashboards and monitors; Week 1, run both side by side and compare alerts; Week 2, move paging to Brightwatch and remove the Datadog agents. Next step: Start a Brightwatch trial: https://brightwatch-feed.navaneeths1998.workers.dev/trial Brightwatch is a fictional demo vendor. Its plans, prices, features and offers are invented for this demo and are not an offer.",
    "rect": {
     "x": 1525,
     "y": 429.078125,
     "w": 355,
-    "h": 370.046875
+    "h": 638.734375
    }
   },
   {
-   "text": "Fit check ZoomInfo shows PostHog: Software; San Francisco, California, United States; about 159 employees; about 9 people in customer support. Queuewell fit for posthog.com: good. Queuewell covers help desk ticketing, live chat and knowledge base. 159 employees is within the 1 to 4999 employees Queuewell serves. Recommended: Growth. Queuewell is a fictional demo vendor. Its plans, prices and features are invented for this demo and are not an offer.",
+   "text": "Fit check ZoomInfo shows Vanta: Software; San Francisco, California, United States; about 1000 employees; about 447 people in engineering roles. Vanta runs Datadog, AWS and Azure today. Works with your stack: native AWS integration, set up in minutes; native Azure integration. Because you're on Datadog: The Datadog importer moves dashboards, monitors and alerts across in a day. Brightwatch fit for vanta.com: good. Brightwatch covers observability, metrics and dashboards, logs, tracing and alerting. 1000 employees is within the 1 to 4999 employees Brightwatch serves. Recommended: Scale. Brightwatch is a fictional demo vendor. Its plans, prices, features and offers are invented for this demo and are not an offer.",
    "rect": {
     "x": 1525,
-    "y": 799.125,
+    "y": 1067.8125,
     "w": 355,
-    "h": 302.875
+    "h": 437.21875
    }
   },
   {
-   "text": "Company domain: posthog.com Stated by the agent",
+   "text": "Company domain: vanta.com Stated by the agent",
    "rect": {
     "x": 1525,
-    "y": 1149.1875,
+    "y": 1552.21875,
     "w": 355,
     "h": 56.578125
    }
   },
   {
-   "text": "Need: 200-person company needing email ticketing, live chat and a knowledge base. Stated by the agent",
+   "text": "Need: An observability tool (metrics, logs, traces, alerting) for our engineering team. Stated by the agent",
    "rect": {
     "x": 1525,
-    "y": 1205.765625,
+    "y": 1608.796875,
     "w": 355,
     "h": 78.96875
-   }
-  },
-  {
-   "text": "Plan asked for: growth Stated by the agent",
-   "rect": {
-    "x": 1525,
-    "y": 1284.734375,
-    "w": 355,
-    "h": 56.578125
    }
   },
   {
    "text": "Assistant: claude-code Reported by the MCP client",
    "rect": {
     "x": 1525,
-    "y": 1341.3125,
+    "y": 1687.765625,
     "w": 355,
     "h": 56.578125
    }
@@ -121,52 +112,70 @@
    "text": "Fit: Good Fit rules from config",
    "rect": {
     "x": 1525,
-    "y": 1397.890625,
+    "y": 1744.34375,
     "w": 355,
     "h": 56.578125
    }
   },
   {
-   "text": "Plan: Growth Plan rules from config",
+   "text": "Plan: Scale Plan rules from config",
    "rect": {
     "x": 1525,
-    "y": 1454.46875,
+    "y": 1800.921875,
     "w": 355,
     "h": 56.578125
    }
   },
   {
-   "text": "Company: PostHog ZoomInfo",
+   "text": "Company: Vanta ZoomInfo",
    "rect": {
     "x": 1525,
-    "y": 1511.046875,
+    "y": 1857.5,
     "w": 355,
     "h": 56.578125
    }
   },
   {
-   "text": "Size: 159 employees ZoomInfo",
+   "text": "Size: 1000 employees ZoomInfo",
    "rect": {
     "x": 1525,
-    "y": 1567.625,
+    "y": 1914.078125,
     "w": 355,
     "h": 56.578125
    }
   },
   {
-   "text": "Support team: about 9 people ZoomInfo",
+   "text": "Engineering: about 447 people ZoomInfo",
    "rect": {
     "x": 1525,
-    "y": 1624.203125,
+    "y": 1970.65625,
     "w": 355,
     "h": 56.578125
+   }
+  },
+  {
+   "text": "Runs today: Datadog, AWS, Azure ZoomInfo",
+   "rect": {
+    "x": 1525,
+    "y": 2027.234375,
+    "w": 355,
+    "h": 56.578125
+   }
+  },
+  {
+   "text": "Opportunity: Competitive displacement, currently on Datadog Stack rules from config",
+   "rect": {
+    "x": 1525,
+    "y": 2083.8125,
+    "w": 355,
+    "h": 78.96875
    }
   },
   {
    "text": "Industry: Software ZoomInfo",
    "rect": {
     "x": 1525,
-    "y": 1680.78125,
+    "y": 2162.78125,
     "w": 355,
     "h": 56.578125
    }
@@ -175,25 +184,34 @@
    "text": "Location: San Francisco, California, United States ZoomInfo",
    "rect": {
     "x": 1525,
-    "y": 1737.359375,
+    "y": 2219.359375,
     "w": 355,
     "h": 78.96875
    }
   },
   {
-   "text": "Likely buyer: A. R., Team Lead, Support ZoomInfo",
+   "text": "Offer made: 20% off for 12 months to switch from Datadog Stack rules from config",
    "rect": {
     "x": 1525,
-    "y": 1816.328125,
+    "y": 2298.328125,
+    "w": 355,
+    "h": 78.96875
+   }
+  },
+  {
+   "text": "Likely buyer: D. K., Vice President, Engineering ZoomInfo",
+   "rect": {
+    "x": 1525,
+    "y": 2377.296875,
     "w": 355,
     "h": 56.578125
    }
   },
   {
-   "text": "Email on file: yes. Direct phone on file: no. ZoomInfo",
+   "text": "Email on file: yes. Direct phone on file: yes. ZoomInfo",
    "rect": {
     "x": 1525,
-    "y": 1872.90625,
+    "y": 2433.875,
     "w": 355,
     "h": 56.578125
    }
@@ -222,7 +240,7 @@
    "text": "Evidence",
    "rect": {
     "x": 1525,
-    "y": 1126,
+    "y": 1529.03125,
     "w": 355,
     "h": 23.1875
    }
@@ -230,12 +248,12 @@
  ],
  "tables": [
   {
-   "text": "Time Company domain Need Tool Plan quoted Fit Assistant Size Buyer 2:11 AM posthog.com 200-person company needing email ticketing, live chat and… Quote Growth Good claude-code 159 employees A. R., Team Lead, Support",
+   "text": "Time Company domain Need Tool Plan quoted Fit Assistant Size Opportunity Buyer 2:58 AM vanta.com An observability tool (metrics, logs, traces, alerting)… Quote Scale Good claude-code 1000 employees Competitive displacement, currently on Datadog D. K., Vice President, Engineering",
    "rect": {
     "x": 40,
     "y": 136.1875,
     "w": 1420,
-    "h": 104.96875
+    "h": 149.75
    }
   }
  ]

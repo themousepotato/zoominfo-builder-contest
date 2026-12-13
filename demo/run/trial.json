@@ -2,7 +2,7 @@
  "height": 1080,
  "headline": [
   {
-   "text": "Start a Queuewell trial",
+   "text": "Start a Brightwatch trial",
    "rect": {
     "x": 40,
     "y": 66.1875,
@@ -13,7 +13,7 @@
  ],
  "rows": [
   {
-   "text": "Starter 1 to 49 employees USD 11 per seat per month 3 seats Shared inbox, Email ticketing, Basic reports",
+   "text": "Starter 1 to 49 employees USD 15 per seat per month 5 seats Metrics and dashboards, Logs, 7-day retention, Email alerts",
    "rect": {
     "x": 40,
     "y": 201.265625,
@@ -22,7 +22,7 @@
    }
   },
   {
-   "text": "Growth 50 to 499 employees USD 22 per seat per month 10 seats Everything in Starter, Live chat, Knowledge base, SLA rules",
+   "text": "Growth 50 to 499 employees USD 29 per seat per month 15 seats Everything in Starter, Distributed tracing and APM, Logs, 30-day retention, On-call alert routing",
    "rect": {
     "x": 40,
     "y": 256.65625,
@@ -31,7 +31,7 @@
    }
   },
   {
-   "text": "Scale 500 to 4999 employees USD 33 per seat per month 50 seats Everything in Growth, Multiple brands, Audit log, Single sign-on",
+   "text": "Scale 500 to 4999 employees USD 45 per seat per month 40 seats Everything in Growth, Kubernetes and cloud cost views, Logs, 90-day retention, Single sign-on and audit log",
    "rect": {
     "x": 40,
     "y": 312.046875,
@@ -56,7 +56,7 @@
  "labels": [],
  "tables": [
   {
-   "text": "Plan Company size Price Minimum Includes Starter 1 to 49 employees USD 11 per seat per month 3 seats Shared inbox, Email ticketing, Basic reports Growth 50 to 499 employees USD 22 per seat per month 10 seats Everything in Starter, Live chat, Knowledge base, SLA rules Scale 500 to 4999 employees USD 33 per seat per month 50 seats Everything in Growth, Multiple brands, Audit log, Single sign-on",
+   "text": "Plan Company size Price Minimum Includes Starter 1 to 49 employees USD 15 per seat per month 5 seats Metrics and dashboards, Logs, 7-day retention, Email alerts Growth 50 to 499 employees USD 29 per seat per month 15 seats Everything in Starter, Distributed tracing and APM, Logs, 30-day retention, On-call alert routing Scale 500 to 4999 employees USD 45 per seat per month 40 seats Everything in Growth, Kubernetes and cloud cost views, Logs, 90-day retention, Single sign-on and audit log",
    "rect": {
     "x": 40,
     "y": 174.578125,

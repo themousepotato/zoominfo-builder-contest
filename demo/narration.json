@@ -1,51 +1,47 @@
 [
  {
-  "id": "hook",
-  "text": "Your next customer won't Google you. They'll ask an AI assistant. Gartner expects ninety percent of B-to-B buying to go through AI agents by 2028."
+  "id": "hookA",
+  "text": "Software buyers have a new first stop: their AI agent. Half of them now start their research in an AI chatbot."
  },
  {
-  "id": "g2a",
-  "text": "G2 found half of software buyers now start their research in an AI chatbot."
+  "id": "hookB",
+  "text": "And Gartner expects ninety percent of B-to-B buying to go through AI agents by twenty twenty-eight."
  },
  {
-  "id": "g2b",
-  "text": "Sixty-nine percent switched vendors because of what a chatbot told them."
+  "id": "flow1",
+  "text": "Agent Front Desk gives vendors a front door for those agents. Instead of guessing from old web pages, the buyer's agent asks the vendor directly."
  },
  {
-  "id": "g2c",
-  "text": "But sixty-four percent regularly get wrong recommendations. And the vendor never knows the buyer asked."
+  "id": "flow2",
+  "text": "The vendor looks the company up in ZoomInfo, and learns its size and the tools it already runs."
  },
  {
-  "id": "title",
-  "text": "Agent Front Desk gives every vendor a front desk for AI agents."
- },
- {
-  "id": "diagram",
-  "text": "The vendor publishes an M C P server. The buyer's assistant asks it directly for fit, plan and price. ZoomInfo turns the buyer's domain into a real company. And every question lands in the vendor's lead feed. Here it is for Queuewell, a fictional help desk vendor."
+  "id": "flow3",
+  "text": "So the agent gets an answer written for that company, and the vendor's sales team gets the lead. Here it is for Brightwatch, a fictional observability vendor."
  },
  {
   "id": "ask",
-  "text": "Here's a buyer at a two-hundred person company. They ask Claude to check Queuewell's help desk and price it for their company, posthog dot com. They need ticketing, live chat and a knowledge base, and they're happy to share their domain."
+  "text": "Here's an engineer asking Claude to find an observability tool for their company, vanta dot com. They're trying Brightwatch's demo, and they're happy to share the domain."
  },
  {
   "id": "calls",
-  "text": "Claude calls Queuewell's check fit, and get quote tools."
+  "text": "Claude calls Brightwatch's check fit, and get quote tools."
  },
  {
   "id": "wow",
-  "text": "Here's the personal part. Queuewell looked posthog dot com up in ZoomInfo. PostHog: software, based in San Francisco, about 159 employees, with 9 people in customer support. So the quote is sized to their real support team. 9 people, which the 10-seat Growth minimum covers: 220 dollars a month."
+  "text": "Here's the personal part. Brightwatch looked vanta dot com up in ZoomInfo. Vanta, about one thousand employees, running Datadog on AWS and Azure. So the answer isn't a generic price list. It's a switch plan. The Datadog importer moves their dashboards and monitors across in a day, there's a step-by-step migration plan, and the quote comes with a Datadog switch discount: sixteen thousand ninety-two dollars a month instead of twenty thousand one hundred fifteen dollars."
  },
  {
   "id": "feed",
-  "text": "On the other side, Queuewell's sales team has the lead feed open. The lead lands within seconds."
+  "text": "On the other side, Brightwatch's sales team has the lead feed open. The lead lands within seconds."
  },
  {
   "id": "evidence",
-  "text": "Every line says where it came from. What the agent claimed. What the pricing rules decided. And what ZoomInfo knows, down to the person most likely to buy."
+  "text": "Every line says where it came from. What the agent claimed. What the pricing rules decided. And what ZoomInfo knows: they run Datadog today. That's a competitive displacement, flagged before anyone from sales says hello. and who's likely to buy."
  },
  {
   "id": "trust",
-  "text": "Contacts and intent stay with the vendor. The agent only gets firmographics back, because any agent can claim any domain."
+  "text": "Contacts stay with the vendor. The agent only gets firmographics and the parts of the stack that matter, because any agent can claim any domain."
  },
  {
   "id": "trial",

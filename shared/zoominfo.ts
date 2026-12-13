@@ -226,7 +226,12 @@ export class ZoomInfoAdapter implements EnrichmentAdapter {
 			const res = await this.post(
 				"/data/v1/contacts/search",
 				"ContactSearch",
-				{ companyWebsite: websiteFor(domain), jobTitle: roles.join(" OR ") },
+				{
+					companyWebsite: websiteFor(domain),
+					jobTitle: roles.join(" OR "),
+					...(this.opts.settings.buyer_levels.length && { managementLevel: this.opts.settings.buyer_levels.join(",") }),
+					...(this.opts.settings.buyer_exclude.length && { excludeJobTitle: this.opts.settings.buyer_exclude.join(",") }),
+				},
 				ContactSearchSchema,
 				"?page[size]=5",
 			);

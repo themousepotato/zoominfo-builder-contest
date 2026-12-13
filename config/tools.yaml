@@ -40,7 +40,7 @@ summaries:
   quote_min_note: "The plan minimum of {min_seats} seats applies."
   quote_range_intro: "Company size is unknown, so here is each plan that could apply."
   next_step: "Next step: {label}: {url}"
-  seats_from_team: "Seats match the {team} people {source} lists in {company}'s SRE, DevOps and platform roles."
+  seats_from_team: "Seats match the {team} people {source} lists in {company}'s engineering roles."
   plan_mismatch: "{source} puts {company} at about {employees} employees, which fits the {plan} plan."
   # Company context from enrichment. Facts are joined with "; ".
   company:
@@ -48,7 +48,7 @@ summaries:
     industry: "{value}"
     location: "{value}"
     employees: "about {value} employees"
-    team: "about {value} people in SRE, DevOps and platform roles"
+    team: "about {value} people in engineering roles"
   # Tech stack from enrichment.
   stack: "{company} runs {tools} today."
   integration: "Works with your stack: {notes}."

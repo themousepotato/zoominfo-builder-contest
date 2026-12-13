@@ -1,0 +1,23 @@
+== feed before
+captured https://brightwatch-feed.navaneeths1998.workers.dev/ -> /home/themousepotato/workspace/zoominfo-builder-contest/demo/run/feed-before.png (1080px tall, 0 rows, 0 panel blocks)
+== real Claude, turn 1
+== feed after (one polling interval later)
+captured https://brightwatch-feed.navaneeths1998.workers.dev/ -> /home/themousepotato/workspace/zoominfo-builder-contest/demo/run/feed-after.png (2589px tall, 1 rows, 19 panel blocks)
+captured https://brightwatch-feed.navaneeths1998.workers.dev/trial -> /home/themousepotato/workspace/zoominfo-builder-contest/demo/run/trial.png (1080px tall, 3 rows, 0 panel blocks)
+== narration and timeline
+hook 10.709
+g2a 5.077
+g2b 4.053
+g2c 8.555
+title 4.032
+diagram 18.048
+ask 9.941
+calls 3.2
+wow 28.501
+feed 5.675
+evidence 15.531
+trust 8.32
+trial 2.667
+close 11.115
+timeline: 145.3s, 8 scenes; typing 10.5s
+wow line: Here's the personal part. Brightwatch looked vanta dot com up in ZoomInfo. Vanta, about 1,000 employees, running Datadog on AWS and Azure. So the answer isn't a generic price list. It's a switch plan. The Datadog importer moves their dashboards and monitors across in a day, there's a step-by-step migration plan, and the quote comes with a Datadog switch discount: 16,092 dollars a month instead of 20,115.

@@ -49,8 +49,13 @@ enrichment:
     - VP Engineering
     - SRE Manager
     - DevOps Manager
-  # Job titles of the people who would use the tool. Their count sizes the seat count.
-  team_titles: [Site Reliability, SRE, DevOps, Platform Engineer, Infrastructure Engineer]
+  # Only people at these management levels, and never titles containing these words (ZoomInfo's title
+  # match is loose, so "Executive Business Partner to the VP of Engineering" would otherwise match).
+  buyer_levels: [VP Level Exec, Director, Manager]
+  buyer_exclude: [Assistant, Business Partner, Recruiter, Coordinator]
+  # Job titles of the people who would use the tool (every engineer looks at dashboards and alerts).
+  # Their count sizes the seat count. ZoomInfo matches titles loosely, so "Engineer" covers most roles.
+  team_titles: [Engineer, Developer, SRE, DevOps]
   # Signal score (60 to 100) at or above which intent counts as high or medium.
   intent_levels:
     high: { min_score: 90, label: High }

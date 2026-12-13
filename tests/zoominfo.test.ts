@@ -159,7 +159,11 @@ describe("ZoomInfoAdapter", () => {
 			status: "known",
 			value: { name: "Sam Lee", title: "Head of Support", email: null, has_email: true, has_phone: false },
 		});
-		expect(api.calls.at(-1)!.body.data.attributes.jobTitle).toBe("Head of Support OR VP Customer Experience");
+		expect(api.calls.at(-1)!.body.data.attributes).toMatchObject({
+			jobTitle: "Head of Support OR VP Customer Experience",
+			managementLevel: "VP Level Exec,Director",
+			excludeJobTitle: "Assistant",
+		});
 	});
 });
 

@@ -54,6 +54,8 @@ export const fit: FitConfig = {
 		source_label: "ZoomInfo",
 		intent_topics: ["Help Desk"],
 		buyer_roles: ["Head of Support", "VP Customer Experience"],
+		buyer_levels: ["VP Level Exec", "Director"],
+		buyer_exclude: ["Assistant"],
 		team_titles: ["SRE", "DevOps"],
 		intent_levels: { high: { min_score: 90, label: "High" }, medium: { min_score: 75, label: "Medium" }, low: { label: "Low" } },
 		cache_days: 30,

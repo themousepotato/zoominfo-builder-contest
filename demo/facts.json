@@ -1,26 +1,27 @@
 {
  "company": {
-  "name": "PostHog",
-  "employees": 159,
+  "name": "Vanta",
+  "employees": 1000,
   "industry": "Software",
   "location": "San Francisco, California, United States",
-  "support_team": 9
+  "team_size": 447,
+  "technologies": 121
  },
  "intent": null,
  "buyer": {
-  "title": "Team Lead, Support"
+  "title": "Vice President, Engineering"
  },
  "quote": {
-  "plan_id": "growth",
-  "plan_name": "Growth",
-  "per_seat_price": 22,
+  "plan_id": "scale",
+  "plan_name": "Scale",
+  "per_seat_price": 45,
   "currency": "USD",
   "billing_period": "month",
-  "seats_requested": 9,
-  "seats_billed": 10,
-  "min_seats": 10,
-  "minimum_applied": true,
-  "total": 220
+  "seats_requested": 447,
+  "seats_billed": 447,
+  "min_seats": 40,
+  "minimum_applied": false,
+  "total": 20115
  },
- "seatsBasis": "support_team"
+ "seatsBasis": "team_size"
 }

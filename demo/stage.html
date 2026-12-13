@@ -48,6 +48,13 @@
 	.title h1 span { color: var(--accent); }
 	.title p { font-size: 30px; color: var(--secondary); margin: 28px 0 0; }
 
+	.flow { width: 1920px; height: 1080px; }
+	.flow svg { position: absolute; left: 0; top: 0; }
+	.flow text { font-family: "Raleway", sans-serif; }
+	.flow-title { position: absolute; left: 0; right: 0; top: 70px; text-align: center; font-size: 54px; font-weight: 700; }
+	.flow-title span { color: var(--accent); }
+	.pill { position: absolute; display: flex; align-items: center; gap: 14px; white-space: nowrap; background: #fff; border: 2px solid var(--accent); border-radius: 999px; padding: 10px 24px 10px 10px; font-size: 27px; font-weight: 600; color: var(--text); }
+	.pill b { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 22px; }
 	.diagram svg { width: 1920px; height: 1080px; }
 	.diagram text { font-family: "Raleway", sans-serif; }
 
@@ -84,6 +91,9 @@
 	.term .answer .md li { margin: 2px 0; }
 	.term .answer .md strong { font-weight: 700; }
 	.term .answer .md a { color: #2a62c9; }
+	.term .answer .md table { border-collapse: collapse; margin: 0 0 14px; }
+	.term .answer .md td, .term .answer .md th { padding: 4px 26px 4px 0; border-bottom: 1px solid #e2e2de; text-align: left; }
+	.term .answer .md th:empty { display: none; }
 	.term .answer .md h1, .term .answer .md h2, .term .answer .md h3 { font-size: 24px; margin: 0 0 8px; }
 	[data-h] { border-radius: 8px; }
 	[data-h].on { background: rgba(15, 110, 100, 0.12); box-shadow: 0 0 0 10px rgba(15, 110, 100, 0.12); }
@@ -234,6 +244,64 @@ const builders = {
 		};
 	},
 
+	/**
+	 * How it works, as numbered messages between boxes. Each message draws its arrow, then shows what it carries.
+	 * Earlier messages fade back so the current one reads first.
+	 */
+	flow(s) {
+		const el = document.createElement("div");
+		el.className = "flow";
+		const nodes = Object.fromEntries(s.nodes.map((n) => [n.id, n]));
+		const BOX_H = 150;
+		const edge = (n, toward) => {
+			// The point on n's box edge facing `toward`.
+			const dx = toward.x - n.x, dy = toward.y - n.y;
+			if (Math.abs(dy) * n.w > Math.abs(dx) * BOX_H) return { x: n.x, y: n.y + Math.sign(dy) * BOX_H / 2 };
+			return { x: n.x + Math.sign(dx) * n.w / 2, y: n.y };
+		};
+		const msgs = s.messages.map((m, i) => {
+			const a = nodes[m.from], b = nodes[m.to];
+			const p1 = edge(a, b), p2 = edge(b, a);
+			// Messages between the same pair travel on parallel lanes.
+			const horizontal = Math.abs(p1.y - p2.y) < 1;
+			const off = m.lane ?? 0;
+			const [x1, y1, x2, y2] = horizontal ? [p1.x, p1.y + off, p2.x, p2.y + off] : [p1.x + off, p1.y, p2.x + off, p2.y];
+			const len = Math.hypot(x2 - x1, y2 - y1);
+			const lx = (x1 + x2) / 2 + (m.labelDx ?? 0), ly = (y1 + y2) / 2 + (m.labelDy ?? (horizontal ? (off < 0 ? -46 : 46) : 0));
+			return { m, i, x1, y1, x2, y2, len, lx, ly, horizontal };
+		});
+		el.innerHTML = `<div class="flow-title">${s.title}</div><svg viewBox="0 0 1920 1080" width="1920" height="1080">
+			<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f6e64"/></marker></defs>
+			${msgs.map((g) => `<line data-m="${g.i}" x1="${g.x1}" y1="${g.y1}" x2="${g.x2}" y2="${g.y2}" stroke="#0f6e64" stroke-width="3" marker-end="url(#head)" stroke-dasharray="${g.len}" stroke-dashoffset="${g.len}"/>`).join("")}
+			${s.nodes.map((n) => `<g data-n="${n.id}">
+				<rect x="${n.x - n.w / 2}" y="${n.y - BOX_H / 2}" width="${n.w}" height="${BOX_H}" rx="22" fill="#fff" stroke="${n.accent ? "#0f6e64" : "#8a8a85"}" stroke-width="${n.accent ? 3 : 1.5}"/>
+				<text x="${n.x}" y="${n.y - 4}" text-anchor="middle" font-size="36" font-weight="700" fill="${n.accent ? "#0f6e64" : "#111111"}">${esc(n.label)}</text>
+				<text x="${n.x}" y="${n.y + 38}" text-anchor="middle" font-size="24" fill="#8a8a85">${esc(n.role)}</text></g>`).join("")}
+		</svg>${msgs.map((g) => `<div class="pill" data-p="${g.i}" style="left:${g.lx}px;top:${g.ly}px"><b>${g.i + 1}</b><span></span></div>`).join("")}`;
+		msgs.forEach((g) => (el.querySelector(`[data-p="${g.i}"] span`).textContent = g.m.text));
+		const lines = msgs.map((g) => el.querySelector(`line[data-m="${g.i}"]`));
+		const pills = msgs.map((g) => el.querySelector(`[data-p="${g.i}"]`));
+		const boxes = s.nodes.map((n) => el.querySelector(`[data-n="${n.id}"]`));
+		const title = el.querySelector(".flow-title");
+		return {
+			el,
+			update(t) {
+				title.style.opacity = String(progress(t, 0, 0.6));
+				boxes.forEach((b, i) => (b.style.opacity = String(progress(t, s.nodes[i].at ?? 0, 0.5))));
+				const current = msgs.filter((g) => t >= g.m.at).length - 1;
+				msgs.forEach((g, i) => {
+					const drawn = progress(t, g.m.at, 0.7);
+					lines[i].setAttribute("stroke-dashoffset", String(g.len * (1 - drawn)));
+					const shown = progress(t, g.m.at + 0.45, 0.4);
+					const dim = i < current ? 0.45 : 1;
+					lines[i].style.opacity = String(drawn > 0 ? dim : 0);
+					pills[i].style.opacity = String(shown * dim);
+					pills[i].style.transform = `translate(-50%, -50%) scale(${0.92 + 0.08 * shown})`;
+				});
+			},
+		};
+	},
+
 	/** Claude Code in a terminal: typed prompt, spinner, MCP tool calls, streamed answer. */
 	terminal(s) {
 		const el = document.createElement("div");
@@ -245,7 +313,7 @@ const builders = {
 		content.innerHTML = `<div class="scroll">
 			<div class="line dim">${esc(s.cwd)}</div>
 			<div class="line"><span class="accent">✻</span> Welcome to <b>Claude Code</b></div>
-			<div class="line dim">  MCP: queuewell · connected</div>
+			<div class="line dim"></div>
 			<div class="line">&nbsp;</div>
 			<div class="sent" style="display:none"><div class="prompt"></div></div>
 			<div class="spin line" style="display:none"></div>
@@ -253,6 +321,7 @@ const builders = {
 			<div class="answer" style="display:none"><div class="line"><span class="accent">●</span></div><div class="md"></div></div>
 			<div class="input"></div>
 		</div>`;
+		content.querySelectorAll(".line.dim")[1].textContent = `  MCP: ${s.mcpName} · connected`;
 		const scroll = content.querySelector(".scroll");
 		const sent = content.querySelector(".sent"), promptEl = content.querySelector(".prompt");
 		const spin = content.querySelector(".spin"), calls = content.querySelector(".calls");
@@ -261,7 +330,7 @@ const builders = {
 		promptEl.textContent = `> ${s.prompt}`;
 		const toolEls = s.tools.map((tl) => {
 			const d = document.createElement("div");
-			d.innerHTML = `<div class="line tool"><span class="green">●</span> <b>queuewell - ${esc(tl.name)}</b> <span class="dim">(MCP)</span>(${esc(tl.args)})</div><div class="result">⎿  ${esc(tl.result)}</div>`;
+			d.innerHTML = `<div class="line tool"><span class="green">●</span> <b>${esc(s.mcpName)} - ${esc(tl.name)}</b> <span class="dim">(MCP)</span>(${esc(tl.args)})</div><div class="result">⎿  ${esc(tl.result)}</div>`;
 			calls.appendChild(d);
 			return d;
 		});
@@ -279,7 +348,7 @@ const builders = {
 				sent.style.display = submitted ? "" : "none";
 				const thinking = submitted && t < s.answerAt;
 				spin.style.display = thinking ? "" : "none";
-				if (thinking) spin.innerHTML = `<span class="accent">${SPIN[Math.floor(t * 8) % SPIN.length]}</span> ${t < s.tools[0].at ? "Thinking" : "Calling Queuewell"}… <span class="dim">(${Math.floor(t - s.submitAt)}s · esc to interrupt)</span>`;
+				if (thinking) spin.innerHTML = `<span class="accent">${SPIN[Math.floor(t * 8) % SPIN.length]}</span> ${t < s.tools[0].at ? "Thinking" : `Calling ${esc(s.vendor)}`}… <span class="dim">(${Math.floor(t - s.submitAt)}s · esc to interrupt)</span>`;
 				toolEls.forEach((d, i) => {
 					d.style.display = t >= s.tools[i].at ? "" : "none";
 					d.querySelector(".result").style.visibility = t >= s.tools[i].doneAt ? "visible" : "hidden";
@@ -296,7 +365,7 @@ const builders = {
 					md.innerHTML = marked.parse(partial);
 					for (const h of s.highlights || []) {
 						const norm = (x) => x.replace(/\s+/g, " ").trim();
-						const block = [...md.querySelectorAll("p, li")].find((e) => norm(e.textContent).includes(norm(h.text)));
+						const block = [...md.querySelectorAll("p, li, tr")].find((e) => norm(e.textContent).includes(norm(h.text)));
 						if (block) block.dataset.h = h.id;
 					}
 				}

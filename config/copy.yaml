@@ -50,7 +50,7 @@ evidence:
   plan: "Plan: {value}"
   company: "Company: {value}"
   size: "Size: {value} employees"
-  team: "SRE, DevOps and platform: about {value} people"
+  team: "Engineering: about {value} people"
   stack: "Runs today: {value}"
   opportunity: "Opportunity: {value}"
   offer: "Offer made: {value}"

@@ -56,6 +56,8 @@ export const FitSchema = z.object({
 		source_label: text,
 		intent_topics: z.array(text),
 		buyer_roles: z.array(text),
+		buyer_levels: z.array(text),
+		buyer_exclude: z.array(text),
 		team_titles: z.array(text).min(1),
 		intent_levels: z.object({
 			high: z.object({ min_score: z.number().int().min(60).max(100), label: text }),
